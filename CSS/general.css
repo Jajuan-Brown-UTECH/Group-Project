@@ -148,6 +148,11 @@ button:hover {
   border: none;
 }
 
+#img-container a:hover {
+  background-color: transparent;
+  color: black;
+}
+
 .footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
