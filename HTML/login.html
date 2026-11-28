@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login</title>
   <link rel="stylesheet" href="../CSS/general.css">
-  <link rel="stylesheet" href="../CSS/admin.css">
   <link rel="stylesheet" href="../CSS/login.css">
+  <link rel="stylesheet" href="../CSS/admin.css">
   <!--Grenze Gotisch-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,25 +16,33 @@
 </head>
 
 <body>
-  <header id="login-header" class="login-top">
+<header id="header">
     <div id="page-name">
-      <div id="img-container">
-        <img src="../ASSETS/icons/DC_Logo.jpg" alt="school-logo" id="logo">
+      <div id="page-name-left">
+        <div id="img-container">
+          <a href="../index.html"> <img src="../ASSETS/icons/DC_Logo.jpg" alt="school-logo" id="logo"></a>
+          <div class="tooltip">Home</div>
+        </div>
+        <div id="page-headers">
+          <h1>DeCarteret College</h1>
+          <h2>Mandeville, Mancheser, Jamaica</h2>
+        </div>
       </div>
-      <div id="page-headers">
-        <h1>DeCartet College</h1>
-        <h2>Login Page</h2>
-      </div>
-    </div>
+      
+      <h1 id="title-h1">Admin Dashboard</h1>
 
+      <div id="motto">Community Community our Motto</div>
+    </div>
     <div id="navigation">
       <nav>
-        <a href="../index.html">Home</a>
-        <a href="../HTML/about.html">About</a>
-        <a href="../HTML/contact.html">Contact</a>
-        <a href="../HTML/login.html">Login</a>
+        <a href="#overview">Overview</a>
+        <a href="#student-reg">Registration</a>
+        <a href="#students">Students</a>
+        <a href="#enrollment">Enrollment</a>
+        <a href="#academic">Grades</a>
       </nav>
     </div>
+
   </header>
 
   <main class="login-container">
