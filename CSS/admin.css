@@ -154,18 +154,6 @@ td {
 
 /*Media Section*/
 @media (max-width: 760px) {
-  #header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1rem;
-  }
-
-  #page-name {
-    width: 100%;
-    justify-content: center;
-  }
-
   #navigation {
     width: 100%;
   }
@@ -196,21 +184,6 @@ td {
   #del-button {
     width: 70%;
     font-size: 13px;
-  }
-
-  #header nav {
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-  }
-
-  #header a {
-    font-size: clamp(1rem, 4vw, 1.5rem);
-  }
-
-  #admin-section {
-    padding: 1rem;
   }
 
   #overview-tables {
