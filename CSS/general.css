@@ -5,7 +5,7 @@
   font-family: var(--default-font);
 }
 
-html{
+html {
   scroll-behavior: smooth;
 }
 
@@ -18,7 +18,7 @@ html{
   --header-font: "Linden Hill", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-button:hover{
+button:hover {
   cursor: pointer;
 }
 
@@ -50,7 +50,7 @@ button:hover {
   align-items: center;
   padding: 1rem;
   border-bottom: 2px solid var(--header-color);
-  gap: 10vw; 
+  gap: 10vw;
 }
 
 #page-name,
@@ -58,12 +58,16 @@ button:hover {
   height: 100%;
 }
 
-#page-name-left{
+#page-name-left {
   display: flex;
 }
 
-#motto{
-  font-size: 2rem;
+#title-h1 {
+  font-size: 3rem;
+}
+
+#motto {
+  font-size: 1.5rem;
   font-weight: bold;
 }
 
@@ -103,7 +107,8 @@ button:hover {
   flex-direction: column;
   margin-left: 5px;
 }
-#page-headers h2{
+
+#page-headers h2 {
   font-style: italic;
   font-size: 1.25rem;
 }
@@ -116,10 +121,11 @@ button:hover {
 }
 
 /*Tooltip Hover For Image*/
-#img-container{
+#img-container {
   position: relative;
 }
-#img-container .tooltip{
+
+#img-container .tooltip {
   position: absolute;
   background-color: var(--header-color);
   color: white;
@@ -134,13 +140,14 @@ button:hover {
   transition: opacity .25s;
 }
 
-#img-container:hover .tooltip{
+#img-container:hover .tooltip {
   opacity: 1;
 }
 
-#img-container a{
+#img-container a {
   border: none;
 }
+
 .footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
