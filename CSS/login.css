@@ -4,11 +4,12 @@
   display: flex;
   justify-content: center; /*Centers horizontally*/
   align-items: center; /*Centers vertically*/
-  min-height: 75vh; /*Gives vertical space between header and footer*/
+  min-height: 75dvh; /*Gives vertical space between header and footer*/
 }
 
 .login-card {
-  width: 900px; /*Makes box wider*/
+  width: 90%;
+  max-width: 900px; /*this keeps it at this size on larger screens but allows it to shrink on phones*/
   background-color: rgb(229, 222, 234);
   padding: 20px; /*Makes box taller and spacious*/
   border-radius: 8px;
@@ -23,11 +24,11 @@ label {
 
 /*Full-width Inputs for unsername and pasword*/
 input[type=text],
-input[type=password] {
+input[type=password],
+select {
   width: 100%;
   padding: 12px 15px;
   margin: 8px 0;
-  display: inline-block;
   border: 1px solid #ccc;
   border-radius: 4px;
   box-sizing: border-box;
@@ -40,12 +41,11 @@ input[type=password] {
 .form-group {
   display: flex;
   flex-direction: column;
-  align-items: center;
   margin-bottom: 1.5dvh;
 }
 
 #login-btn {
-  width: 15%;
+  width: 200px;
   font-size: 1.15rem;
   background-color: var(--header-hover, #59268b);
   color: white;
@@ -59,4 +59,5 @@ input[type=password] {
 
 #login-btn:hover{
 background-color:  #7031b0;
+cursor: pointer;
 }
