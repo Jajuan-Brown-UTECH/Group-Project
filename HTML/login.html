@@ -39,14 +39,25 @@
   </header>
 
   <main class="login-container">
-    <section class="login-card center-wrapper">
+    <section class="login-card">
       <h1>School Portal</h1>
       <p><b>Please sign in to continue</b></p>
       <!--Validation message-->
       <div id="message" class="message"></div>
 
       <!--Login Form-->
-      <form id="loginForm" novalidate>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="user">Select user-type</label>
+          <select id="user-type">
+            <option value="" disabled selected hidden>Type of user</option>
+            <option value="viewer">Viewer</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
         <div class="form-group">
           <label for="username">Username</label>
           <input type="text" id="username" placeholder="Please enter your username" autocomplete="username" required>
@@ -59,27 +70,15 @@
         </div>
 
         <div class="form-group">
-          <select id="user-type">
-            <option value="" disabled selected hidden>Type of user</option>
-            <option value="viewer">Viewer</option>
-            <option value="student">Student</option>
-            <option value="teacher">Teacher</option>
-            <option value="admin">Admin</option>
-          </select>
-        </div>
-
-        <div class="form-group">
           <!--Login button-->
           <button type="submit" id="login-btn" class="purple-btn">Login</button>
         </div>
-      </form>
-      
+      </form> 
       <br><br>
+      
       <p class="login-note"><b>Administrators, Teachers and Authorized Viewers each go to their respective dashboard's
           after logging in.</b></p>
-      <br><br>
     </section>
-
   </main>
 
   <footer class="footer">
