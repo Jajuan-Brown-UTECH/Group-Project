@@ -2,20 +2,15 @@
 /*Centering login container*/
 .login-container {
   display: flex;
-  justify-content: center;
-  /*Centers horizontally*/
-  align-items: center;
-  /*Centers vertically*/
-  min-height: 75vh;
-  /*Gives vertical space between header and footer*/
+  justify-content: center; /*Centers horizontally*/
+  align-items: center; /*Centers vertically*/
+  min-height: 75vh; /*Gives vertical space between header and footer*/
 }
 
 .login-card {
-  width: 900px;
-  /*Makes box wider*/
+  width: 900px; /*Makes box wider*/
   background-color: rgb(229, 222, 234);
-  padding: 20px;
-  /*Makes box taller and spacious*/
+  padding: 20px; /*Makes box taller and spacious*/
   border-radius: 8px;
   border-top: 6px solid #552882;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
