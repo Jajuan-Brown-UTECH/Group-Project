@@ -1,63 +1,198 @@
-@font-face {
-    font-family: Grenze;
-    src: url(../ASSETS/Group_Fonts/Grenze_Gotisch/GrenzeGotisch-VariableFont_wght.ttf);
+/*
+Name of Group Members:
+Jajuan Brown (2504721)
+Jordon Cameron (2507369)
+Mowaine Spaulding (2504345)
+Raeshana Brown (2505929)
+Shanoy Smellie (2504660)
+Zaid Burrell (2505162)
+
+teacher.css - Teacher Portal styles
+The header and footer come from general.css and index.css.
+*/
+
+main {
+    padding-bottom: 30px;
 }
 
-@font-face {
-    font-family: Lindedn Hill;
-    src: url(../ASSETS/Group_Fonts/Linden_Hill/LindenHill-Regular.ttf);
+#welcome-message {
+    padding: 15px 30px 0px;
+    font-size: 20px;
+    color: rgba(92, 45, 159, 1);
 }
 
-@font-face {
-    font-family: Manuale;
-    src: url(../ASSETS/Group_Fonts/Manuale/Manuale-VariableFont_wght.ttf);
+/*Sections*/
+.teacher-section {
+    padding: 30px;
 }
 
-@font-face {
-    font-family: Inter;
-    src: url(../ASSETS/Group_Fonts/Inter/Inter-VariableFont_opsz\,wght.ttf);
+.section-title {
+    margin-bottom: 15px;
+    text-align: center;
+    text-transform: uppercase;
+    color: rgba(92, 45, 159, 1);
 }
 
-:root {
-    --Logo_Color: #5C2D9F;
-}
-
-body {
-    background-color: #F4F7F6;
-    margin: 0px;
-}
-
-#headerContainer {
-    padding: 20px 0px;
-    background-color: #9065B5;
-}
-
-#header {
-    display: grid;
-    grid-template: 45px 45px/ 130px 1fr;
-    padding: 10px 0px;
+/*Filter box*/
+fieldset {
+    max-width: 900px;
+    margin: 0px auto 15px;
+    padding: 15px;
+    border: 2px solid rgba(92, 45, 159, 1);
+    border-radius: 10px;
     background-color: white;
 }
 
-#schoolLogo {
-    grid-row: span 2;
-    width: 80px;
-    height: 90px;
-    align-self: center;
-    justify-self: center;
+legend {
+    padding: 0px 10px;
+    font-weight: bold;
+    color: rgba(92, 45, 159, 1);
 }
 
-.headerDescription {
-    font-family: Grenze;
+.choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.choice {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+select {
+    padding: 8px;
+    border-radius: 5px;
+}
+
+/*Tables*/
+.table-box {
+    max-width: 1100px;
+    margin: 0px auto;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    background-color: #cacaca;
+    border: 2px solid black;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+th {
+    color: white;
+    background-color: rgba(92, 45, 159, 1);
+}
+
+caption {
+    padding: 8px;
+    font-style: italic;
+}
+
+/*Score boxes*/
+#grade-table-body input {
+    width: 100px;
+    padding: 6px;
+    text-align: center;
+}
+
+.invalid-score {
+    border: 2px solid red;
+    background-color: #ffe5e5;
+}
+
+/*Buttons (same green as the admin page)*/
+.save-button,
+.print-button {
+    display: inline-block;
     margin: 0px;
-    color: var(--Logo_Color);
-    align-self: ;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-#schoolName {
-    font-size: 60px;
+.save-button {
+    background-color: rgb(5, 223, 5);
 }
 
-#pageName {
-    font-size: 40px;
+.save-button:hover {
+    background-color: rgb(5, 171, 5);
+}
+
+.print-button {
+    background-color: rgba(92, 45, 159, 1);
+}
+
+.center {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/*Messages*/
+.message {
+    margin: 10px 0px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.success {
+    color: green;
+}
+
+.error {
+    color: red;
+}
+
+/*Report card*/
+#report-card {
+    max-width: 800px;
+    margin: 0px auto;
+    line-height: 1.8;
+}
+
+#report-card table {
+    margin: 10px 0px;
+}
+
+/*Phones*/
+@media (max-width: 760px) {
+    .teacher-section {
+        padding: 15px;
+    }
+
+    .choice-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/*Print only the report card*/
+@media print {
+
+    /*Ids and classes are needed here: general.css styles #header and .footer,
+      and those beat plain header and footer selectors*/
+    #header,
+    .footer,
+    #welcome-message,
+    #grade-entry,
+    .no-print,
+    .print-button {
+        display: none;
+    }
 }

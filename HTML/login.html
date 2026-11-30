@@ -1,3 +1,11 @@
+<!--Name of Group Members:
+Jajuan Brown (2504721)
+Jordon Cameron (2507369)
+Mowaine Spaulding (2504345)
+Raeshana Brown (2505929)
+Shanoy Smellie (2504660)
+Zaid Burrell (2505162)-->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -45,13 +53,12 @@
       <div id="message" class="message"></div>
 
       <!--Login Form-->
-      <form id="login-form" novalidate>
+      <form id="login-form" onsubmit="return login();" novalidate> <!--Runs the javascript function for when the user log in -->
         <div class="form-group">
           <label for="user-type">Select user-type</label>
           <select id="user-type">
             <option value="" disabled selected hidden>Type of user</option>
             <option value="viewer">Viewer</option>
-            <option value="student">Student</option>
             <option value="teacher">Teacher</option>
             <option value="admin">Admin</option>
           </select>
@@ -99,10 +106,10 @@
   </footer>
 
   <!--Database loads first-->
-  <script src="js/database.js"></script>
+  <script src="../JS/database.js"></script>
 
   <!--Authentication loads second-->
-  <script src="js/auth.js"></script>
+  <script src="../JS/auth.js"></script>
 
 
 </body>

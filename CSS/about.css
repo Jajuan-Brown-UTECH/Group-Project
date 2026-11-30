@@ -1,62 +1,67 @@
+/*
+Name of Group Members:
+Jajuan Brown (2504721)
+Jordon Cameron (2507369)
+Mowaine Spaulding (2504345)
+Raeshana Brown (2505929)
+Shanoy Smellie (2504660)
+Zaid Burrell (2505162)
+*/
+
 /*Sections*/
 .mainSection {
-  height: 100%;
-  display: grid;
-  grid-template-rows: 2fr 0.5fr 1.5fr;
-  grid-template-columns: 1fr;
-  grid-row-gap: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
 }
 
-.mainSection h1, .mainSection h2{
+.mainSection h1,
+.mainSection h2{
   font-family: var(--header-font);
 }
 
-#title{
+.mainSection #title{
   text-align: center;
+  margin-bottom: 2rem;
 }
 
-#overview #imageParallel {
-  display: grid;
-  grid-template-columns: repeat(2, 2fr);
-  position: relative;
-}
-#overview #imageParallel::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 50%;
-  background:linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-  z-index: 1;
-}
-
-#overview #imageParallel img {
-  width: 100%;
-  height: auto;
-}
-
-.rightImg {
+/*Section 1*/
+#imageParallel {
+  display: flex;
   position: relative;
   width: 100%;
+
 }
 
-.rightImg img{
+.leftImg,
+.rightImg{
+  width: 50%;
+  position: relative;
+}
+
+#imageParallel img{
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+}
+
+#imageParallel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:linear-gradient(to top, rgba(0,0,0,0.7), transparent 70%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .imgText {
+  position: absolute;
   bottom: 10%;
-  left: 50%;
-  z-index: 2;
+  left: 10%;
   width: 80%;
   color: white;
-  text-align: left;
-  position: absolute;
-  transform: translate(-50%);
+  z-index: 2;
 }
 .imgText h2 {
   margin-bottom: 20px;
@@ -64,12 +69,4 @@
 }
 .imgText p {
   margin: 0;
-}
-
-#text{
-  display: grid;
-  width: 60%;
-  margin: 0 auto;
-  text-align: center;
-  align-items: center;
 }
