@@ -4,7 +4,7 @@ main {
     margin: 0 auto;
 }
 
-#viewer-header {
+#admin-header {
   position: relative;
   width: 100%;
   display: flex;
@@ -20,73 +20,15 @@ main {
   z-index: 100;
 }
 
-#viewer-header img {
-  height: 15vh;
-  object-fit: cover;
-}
 
-#viewer-header a {
-  text-decoration: none;
-  color: rgba(92, 45, 159, 1);
-  font-size: clamp(1rem, 1rem + .5vw, 3rem);
-}
-
-#viewer-header a:hover {
-  color: var(--header-hover);
-  transition: 0.5s ease;
-}
-
-#viewer-header h1,
-h2 {
-  display: inline-block;
-  font-family: var(--nav-header-font);
-}
-
-#page-name {
-  display: flex;
-  align-items: center;
-}
-
-#page-name,
-#navigation {
-  height: 100%;
-}
-
-#viewer-header nav {
-  display: flex;
-  gap: 1vw;
-}
-
-#page-headers {
-  display: flex;
-  flex-direction: column;
-}
-@font-face {
-    font-family: 'Grenze Gotisch';
-    src: url('../ASSETS/Group_Fonts/Grenze_Gotisch/GrenzeGotisch-VariableFont_wght.ttf');
-}
-
-@font-face {
-    font-family: 'Inter';
-    src: url('../ASSETS/Group_Fonts/Inter/Inter-VariableFont_wght.ttf');
-}
-
-h1{
-    font-family: 'Grenze Gotisch', serif;
-}
-
-h2{
-    font-family: 'Inter', serif;
-}
-/* 2. Search and Filter Area */
 section {
-    background-color: #f4f4f4;
+    background-color: rgb(229, 222, 234);
     padding: 15px;
     margin-bottom: 20px;
     border: 1px solid #ccc;
 }
 
-/* Put the inputs side-by-side */
+
 section div {
     display: inline-block;
     margin-right: 15px;
@@ -103,7 +45,7 @@ input, select {
     border: 1px solid #999;
 }
 
-/* 3. Buttons */
+
 button {
     background-color: rgb(127, 32, 175); 
     color: white;
@@ -116,7 +58,7 @@ button:hover {
     background-color: darkpurple;
 }
 
-/* 4. The Table */
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -139,7 +81,7 @@ caption {
     margin-bottom: 10px;
 }
 
-/* 5. Status Colors */
+
 .status-paid {
     color: green;
     font-weight: bold;
@@ -155,7 +97,7 @@ caption {
     font-weight: bold;
 }
 
-/* 6. Payment Form Area */
+
 .payment-entry {
     background-color: #f4f4f4;
     padding: 15px;
@@ -167,11 +109,51 @@ caption {
     margin-bottom: 10px;
 }
 
+.text-center {
+  text-align: center;
+} 
+
+#ledgerBody {
+  text-align: center;
+}
+
 @media print {
-    header, nav, footer, section, button {
-        display: none;
-    }
-    table {
-        border: 1px solid black;
-    }
+  /* Hide the Search & Filter box*/
+  main > section:first-of-type {
+    display: none;
+  }
+
+  #paymentForm {
+    display: none ;
+  }
+
+
+  section.admin-only {
+    display: none ;
+  }
+
+
+  nav, button,
+  #logoutBtn {
+    display: none;
+  }
+
+  
+  header {
+    box-shadow: none;
+    border-bottom: 2px solid black; 
+    margin-bottom: 20px;
+  }
+
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    border: 1px solid black;
+    padding: 8px;
+    color: black ; 
+  }
 }

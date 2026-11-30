@@ -5,6 +5,10 @@
   font-family: var(--default-font);
 }
 
+body {
+  background-color: #f4f7f6;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -20,6 +24,7 @@ html {
 
 button:hover {
   cursor: pointer;
+  transition: 0.5s ease;
 }
 
 /*Header*/
@@ -123,6 +128,7 @@ button:hover {
 /*Tooltip Hover For Image*/
 #img-container {
   position: relative;
+  border: none;
 }
 
 #img-container .tooltip {
@@ -172,3 +178,64 @@ button:hover {
 .footer p {
   flex: 4;
 }
+
+/*Media Section*/
+@media (max-width: 760px) {
+  #header {
+    padding: 0;
+  }
+
+  #page-name {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  #page-name-left {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #page-headers {
+    min-width: 0;
+    flex: 1;
+  }
+
+  #page-headers h1 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  #page-headers h2{
+    font-size: clamp(0.9rem, 4vw, 1.5rem);
+  }
+
+  #title-h1 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    text-align: center;
+  }
+
+  #motto {
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    text-align: center;
+  }
+
+  #navigation {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  #header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  #header nav a {
+    padding: 0.4rem 0.75rem;
+  }
+
+}
+
+@media (max-width: 1200px) {}
