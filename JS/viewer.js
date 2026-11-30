@@ -1,7 +1,6 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function() {
     
-   
-  
+    
     if (!localStorage.getItem("students")) {
         localStorage.setItem("students", JSON.stringify([
             { id: "STU001", name: "Alice Smith", tuitionFee: 5000 },
@@ -12,19 +11,25 @@ document.addEventListener("DOMContentLoaded", () => {
             { paymentId: "PAY001", studentId: "STU001", amount: 2000 }
         ]));
     }
-   
+    
+
+    
     loadViewerLedger();
 
-    // Event Listeners
+    
     document.getElementById("searchInput").addEventListener("keyup", filterLedger);
     document.getElementById("statusFilter").addEventListener("change", filterLedger);
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("printBtn").addEventListener("click", triggerPrint);
+
+function triggerPrint() {
+    window.print();
+}
     
-    // Logout button
+   
     document.getElementById("logoutBtn").addEventListener("click", handleLogout);
 });
 
-// DATA RETRIEVAL (READ-ONLY)
+
 function loadViewerLedger() {
     let students = JSON.parse(localStorage.getItem("students")) || [];
     let payments = JSON.parse(localStorage.getItem("payments")) || [];
@@ -33,11 +38,11 @@ function loadViewerLedger() {
     tableBody.innerHTML = "";
 
     if (students.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center;">No financial records available.</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="6" ">No financial records available.</td></tr>`;
         return;
     }
 
-    students.forEach(student => {
+    students.forEach(function(student) {
         let currentId = student.studentId || student.id || student.studentID || "Unknown ID";
         let currentName = student.name || student.fullName || "Unknown Name";
         let tuition = student.tuitionFee || 50000; 
@@ -101,9 +106,11 @@ function handleLogout(event) {
     if (confirmLogout) {
         sessionStorage.removeItem("currentUserRole");
         sessionStorage.removeItem("currentUser");
-        window.location.href = "../login.html";
+        window.location.href = "login.html";
     }
 }
+        
+
 
 
   
