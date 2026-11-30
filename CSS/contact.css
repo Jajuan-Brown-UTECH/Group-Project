@@ -1,4 +1,89 @@
+/*Main section*/
+.mainSection h1,
+.mainSection h2,
+.mainSection h3{
+    font-family: 'Times New Roman', Times, serif;
+    color: #552e84;
+}
+.mainSection h1{
+    font-size: 48;
+}
+.mainSection h2{
+    font-size: 32px;
+}
+.mainSection h3{
+    font-size: 18px;
+}
+.mainSection p{
+    font-size: 16px;
+    font-family: monospace;
+    color: #552e84;
+}
+
 .mainSection{
     display: flex;
-    gap: 1;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+/*Division 1*/
+.sec1{
+    display: flex;
+    flex: 1 1 calc(50% - 10px);
+    flex-direction: column;
+    gap: 20px;
+    justify-content: left;
+    padding-left: 50px;
+}
+.sec1 #heading{
+    width: 350px;
+}
+
+/*Division 2*/
+.sec2{
+    display: flex;
+    flex: 1 1 calc(50% - 10px);
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sec2 form{
+    width: 80%;
+}
+.sec2 input:not([type="submit"]),
+.sec2 textarea{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ac92cb;
+    border-radius: 10px;
+}
+.sec2 #submitButton{
+    width: 50%;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #552e84;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: "Inconsolata", monospace;
+}
+#submitButton:hover{
+    background-color: hsl(0, 0%, 100%);
+}
+#submitButton:focus{
+    color: hsl(7, 71%, 60%);
+}
+
+@media (max-width: 768px) {
+    .mainSection{
+        flex-direction: column;
+    }
+
+    .sec1,
+    .sec2{
+        flex: 1 1 100%;
+    }
 }
