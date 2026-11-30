@@ -113,8 +113,8 @@ td {
 
 /*Student Records*/
 #save-button,
-#edit-button,
-#del-button,
+.edit-button,
+.del-button,
 #enrol-button,
 #grade-button {
   color: white;
@@ -136,21 +136,21 @@ td {
   background-color: rgb(5, 171, 5);
 }
 
-#edit-button {
+.edit-button {
   background-color: gold;
   width: 5vw;
 }
 
-#edit-button:hover {
+.edit-button:hover {
   background-color: rgb(215, 175, 0);
 }
 
-#del-button {
+.del-button {
   background-color: red;
   width: 5vw;
 }
 
-#del-button:hover {
+.del-button:hover {
   background-color: rgb(217, 0, 0);
 
 }

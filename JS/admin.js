@@ -20,9 +20,6 @@ document.getElementById("studentForm").addEventListener("submit", saveStudent);
 
 document.getElementById("enrol-button").addEventListener("click", assignEnrollment);
 
-document.getElementById("grade-button").addEventListener("click", saveGrade);
-
-
 //Save Student
 function saveStudent(event) {
   event.preventDefault();
@@ -50,7 +47,8 @@ function saveStudent(event) {
   }
 
   const existing = students.find(student =>
-    student.email === email &&
+    student.name.toLowerCase() === name.toLowerCase() &&
+    student.dob === dob &&
     student.studentId !== studentId
   );
 
@@ -101,9 +99,7 @@ function createStudent(
     form: form,
     status: status,
 
-    classId: "",
-    cohort: "",
-    semester: ""
+    enrollments: []
   };
 
   students.push(student);
@@ -167,9 +163,9 @@ function loadStudents() {
             <td>${student.status}</td>
 
             <td>
-                <button id="edit-button" onclick="editStudent('${student.studentId}')">Edit</button>
+                <button class="edit-button" onclick="editStudent('${student.studentId}')">Edit</button>
 
-                <button id="del-button" onclick="deleteStudent('${student.studentId}')"> Delete</button>
+                <button class="del-button" onclick="deleteStudent('${student.studentId}')"> Delete</button>
             </td>
         </tr>
         `;
@@ -239,13 +235,14 @@ function deleteStudent(id) {
 function populateStudentDropdowns() {
   const enrollmentDropdown = document.getElementById("enrollmentStudent");
 
-  const gradeDropdown = document.getElementById("gradeStudent");
-
   enrollmentDropdown.innerHTML =
     '<option value="">Select Student</option>';
 
+  /*Commenting out all grade stuff on this page till further notice
+  const gradeDropdown = document.getElementById("gradeStudent");
   gradeDropdown.innerHTML =
-    '<option value="">Select Student</option>';
+  '<option value="">Select Student</option>';
+  */
 
   students.forEach(student => {
 
@@ -255,21 +252,24 @@ function populateStudentDropdowns() {
             </option>
         `;
 
+    /*
     gradeDropdown.innerHTML += `
-            <option value="${student.studentId}">
-                ${student.name}
-            </option>
-        `;
+        <option value="${student.studentId}">
+            ${student.name}
+        </option>
+    `;
+    */
+
   });
 }
 
-//Enrollment
+// Enrollment
 function assignEnrollment() {
   const studentId = document.getElementById("enrollmentStudent").value;
 
-  const classId = document.getElementById("className").value;
+  const form = document.getElementById("class").value;
 
-  const cohort = document.getElementById("cohort").value;
+  const subject = document.getElementById("cohort").value;
 
   const semester = document.getElementById("semester").value;
 
@@ -277,19 +277,44 @@ function assignEnrollment() {
     student.studentId === studentId
   );
 
-  student.classId = classId;
-  student.cohort = cohort;
-  student.semester = semester;
+  // Validation
+  if (!student || !form || !subject || !semester) {
+    alert("Please complete all enrollment fields.");
+    return;
+  }
+
+  // Initialize enrollments
+  if (!Array.isArray(student.enrollments)) {
+    student.enrollments = [];
+  }
+
+  // Check for duplicate enrollment
+  const alreadyEnrolled = student.enrollments.some(enrollment =>
+    enrollment.form === form &&
+    enrollment.subject === subject &&
+    enrollment.semester === semester
+  );
+
+  if (alreadyEnrolled) {
+    alert("This student is already enrolled in this subject, form, and semester.");
+    return;
+  }
+
+  // Add enrollment
+  student.enrollments.push({
+    form: form,
+    subject: subject,
+    semester: semester
+  });
 
   saveData();
 
-  alert(
-    "Enrollment updated."
-  );
+  alert("Enrollment added successfully.");
 }
 
 
 //Saving Grades
+/*
 function saveGrade() {
   const studentId = document.getElementById("gradeStudent").value;
 
@@ -310,6 +335,8 @@ function saveGrade() {
 
   alert("Grade saved.");
 }
+*/
+
 
 //Saving All Data
 function saveData() {
