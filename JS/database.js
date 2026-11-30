@@ -79,7 +79,6 @@ var feeForms = ["first", "second", "third", "fourth", "fifth", "sixth-one", "six
 var feeAmounts = [25000, 25000, 25000, 27500, 27500, 32000, 32000];
 
 //---------- Reading and saving ----------
-
 //Reads a saved list. localStorage only holds text, so JSON.parse turns it back into an array.
 function readList(key) {
   var text = localStorage.getItem(key);
@@ -104,7 +103,6 @@ function seedList(key, startingList) {
 }
 
 //---------- Money ----------
-
 //Yearly tuition for a student's form
 function getTuition(student) {
   for (var i = 0; i < feeForms.length; i++) {
@@ -161,6 +159,8 @@ function safeText(text) {
 }
 
 //---------- Start ----------
+//this is a seeding data that initialized when the application start
+//It creates and loads the list and then fills it with the data from starting section
 
 seedList("users", startingUsers);
 seedList("students", startingStudents);

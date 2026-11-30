@@ -102,7 +102,7 @@ function checkAccess(allowedRoles) {
   return user;
 }
 
-//Called by every Logout link
+//Called by every logout link for the different user-types on the login page 
 function logout() {
   sessionStorage.removeItem("currentUser");
 }
