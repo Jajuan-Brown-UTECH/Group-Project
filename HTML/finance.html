@@ -1,113 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finance</title>
-  <link rel="stylesheet" href="../CSS/reports.css">
-  <link rel="stylesheet" href="../CSS/general.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finance Dashboard</title>
+
+    <link rel="stylesheet" href="../CSS/general.css">
+    <link rel="stylesheet" href="../CSS/reports.css">
 </head>
 <body>
 
-  <!-- HEADER -->
-   <header id="admin-header">
-    <div id="page-name">
-      <img src="../ASSETS/icons/DC_Logo.jpg" alt="school-logo" id="logo">
-      <div id="page-headers">
-        <h1>deCartet College</h1>
-        <h2>Admin Dashboard</h2>
-      </div>
-    </div>
-    <div id="navigation">
-      <nav>
-        <ul>
-        <li><a href="admin.html">Admin Dashboard</a></li>
-        <li><a href="teacher.html">Teacher Portal</a></li>
-        <li><a href="viewer.html">Read-Only Viewer</a></li>
-        <li><a href="#" id="logoutBtn">Logout</a></li>
-      </ul>
-      </nav>
-    </div>
-  </header>
+    <!-- Header -->
+    <header id="viewer-header">
 
-  <main>
-    
-    <!-- SEARCH & FILTER CONTROLS -->
-    <section>
-      <div>
-        <label for="searchInput">Search Student:</label>
-        <input type="text" id="searchInput" placeholder="Enter Student ID or Name...">
-      </div>
+        <div id="page-name">
+            <img src="../ASSETS/icons/DC_Logo.jpg" alt="School Logo">
 
-      <div>
-        <label for="statusFilter">Filter Status:</label>
-        <select id="statusFilter">
-          <option value="All">All Statuses</option>
-          <option value="Paid">Paid</option>
-          <option value="Pending">Pending</option>
-          <option value="Outstanding">Outstanding</option>
-        </select>
-      </div>
-
-      <div>
-        <button type="button" id="printBtn">Print Report</button>
-      </div>
-    </section>
-
-    <!-- FINANCIAL LEDGER -->
-    <section>
-      <h2>Student Financial Ledger</h2>
-      
-      <div>
-        <table id="ledgerTable">
-          <caption>Financial Ledger showing absolute tuition, payments, and balance statuses.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Student ID</th>
-              <th scope="col">Name</th>
-              <th scope="col">Total Tuition</th>
-              <th scope="col">Amount Paid</th>
-              <th scope="col">Balance</th>
-              <th scope="col">Status</th>
-              <th scope="col" class="admin-only">Action</th>
-            </tr>
-          </thead>
-          <tbody id="ledgerBody">
-            <tr>
-              <td colspan="7">No financial records found.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- PAYMENT ENTRY FORM -->
-    <section class="admin-only">
-      <h2>Record a Payment Transaction</h2>
-      <p>Enter the student's ID and the amount received to update their ledger automatically.</p>
-      
-      <form id="paymentForm">
-        <div>
-          <label for="payStudentId">Student ID:</label>
-          <input type="text" id="payStudentId" placeholder="e.g., STU001" required>
+            <div id="page-headers">
+                <h1>deCartet College</h1>
+                <h2>Finance Dashboard</h2>
+            </div>
         </div>
 
-        <div>
-          <label for="payAmount">Payment Amount ($):</label>
-          <input type="number" id="payAmount" placeholder="0.00" min="1" step="0.01" required>
-        </div>
+        <nav id="navigation">
+            <ul>
+                <li><a href="admin.html">Admin Dashboard</a></li>
+                <li><a href="teacher.html">Teacher Portal</a></li>
+                <li><a href="viewer.html">Read-Only Viewer</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
 
-        <button type="submit">Submit Payment</button>
-      </form>
-    </section>
+    </header>
 
-  </main>
+    <main>
 
-  <footer>
-    <p>&copy; 2026 DeCarteret College | CIT2011 Web Programming Group Project</p>
-  </footer>
+        <!-- Search & Filter Section -->
+        <section>
 
-  <script src="../JS/finance.js"></script>
+            <div>
+                <label for="searchInput">Search Student:</label>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Enter Student ID or Name">
+            </div>
+
+            <div>
+                <label for="statusFilter">Filter Status:</label>
+
+                <select id="statusFilter">
+                    <option value="All">All Statuses</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Outstanding">Outstanding</option>
+                </select>
+            </div>
+
+            <button id="printBtn">Print Report</button>
+
+        </section>
+
+        <!-- Financial Ledger -->
+        <section class="ledger-container">
+
+            <h2>Student Financial Ledger</h2>
+
+            <p>
+                Financial Ledger showing tuition,
+                payments and balance statuses.
+            </p>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Total Tuition</th>
+                        <th>Amount Paid</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="ledgerBody">
+
+                    <!-- JavaScript inserts rows here -->
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- Record Payment -->
+        <section class="payment-entry">
+
+            <h2>Record a Payment Transaction</h2>
+
+            <p>
+                Enter the student's ID and the amount
+                received to update their ledger.
+            </p>
+
+            <form id="paymentForm">
+
+                <div>
+                    <label for="payStudentId">
+                        Student ID:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="payStudentId"
+                        required>
+                </div>
+
+                <div>
+                    <label for="payAmount">
+                        Payment Amount ($):
+                    </label>
+
+                    <input
+                        type="number"
+                        id="payAmount"
+                        min="1"
+                        step="0.01"
+                        required>
+                </div>
+
+                <button type="submit">
+                    Submit Payment
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="../JS/finance.js"></script>
+
 </body>
 </html>

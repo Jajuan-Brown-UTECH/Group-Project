@@ -140,19 +140,35 @@ caption {
 }
 
 /* 5. Status Colors */
-.status-paid {
-    color: green;
-    font-weight: bold;
+.status-badge{
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+    min-width: 100px;
 }
 
-.status-pending {
-    color: orange;
-    font-weight: bold;
+.status-badge{
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    text-align: center;
 }
 
-.status-outstanding {
-    color: red;
-    font-weight: bold;
+.status-paid{
+    background-color: #28a745;
+}
+
+.status-pending{
+    background-color: #f39c12;
+}
+
+.status-outstanding{
+    background-color: #dc3545;
 }
 
 /* 6. Payment Form Area */
