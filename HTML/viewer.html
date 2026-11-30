@@ -1,10 +1,19 @@
+<!--Name of Group Members:
+Jajuan Brown (2504721)
+Jordon Cameron (2507369)
+Mowaine Spaulding (2504345)
+Raeshana Brown (2505929)
+Shanoy Smellie (2504660)
+Zaid Burrell (2505162) -->
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Read-Only Viewer | DeCarteret College</title>
-  
+
   <!-- Link to the CSS files -->
   <link rel="stylesheet" href="../CSS/general.css">
   <link rel="stylesheet" href="../CSS/reports.css">
@@ -13,9 +22,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@100..900&family=Headland+One&display=swap"
     rel="stylesheet">
 </head>
-<body>
 
-    <!-- HEADER -->
+<body onload="startViewer()">
+
+  <!-- HEADER -->
   <header id="header">
     <div id="page-name">
       <div id="page-name-left">
@@ -28,30 +38,33 @@
           <h2>Mandeville, Manchester, Jamaica</h2>
         </div>
       </div>
-      
+
       <h1 id="title-h1">Read-Only Viewer</h1>
 
-      
-      <div id="navigation">
-        <nav>
-          <a href="#" id="logoutBtn">Logout</a>
-        </nav>
-      </div>
+      <div id="motto">Aedificamus, We Are Building</div>
+    </div>
+
+    <div id="navigation">
+      <nav>
+        <a href="#search">Search</a>
+        <a href="#reports">Reports</a>
+        <a href="login.html" onclick="logout()">Logout</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    
+
     <!-- SEARCH & FILTER CONTROLS -->
-    <section>
+    <section id="search">
       <div>
         <label for="searchInput">Search Student:</label>
-        <input type="text" id="searchInput" placeholder="Enter Student ID or Name...">
+        <input type="text" id="searchInput" placeholder="Enter Student ID or Name..." oninput="runSearch()">
       </div>
 
       <div>
         <label for="statusFilter">Filter Status:</label>
-        <select id="statusFilter">
+        <select id="statusFilter" onchange="runSearch()">
           <option value="All">All Statuses</option>
           <option value="Paid">Paid</option>
           <option value="Pending">Pending</option>
@@ -60,48 +73,105 @@
       </div>
 
       <div>
-        <button type="button" id="printBtn">Print Report</button>
+        <button type="button" onclick="window.print()">Print Report</button>
       </div>
     </section>
 
-    <!-- FINANCIAL LEDGER (READ-ONLY) -->
+    <!-- SEARCH RESULTS (READ-ONLY) -->
     <section>
-      <h2>Financial Statements & Reports</h2>
+      <h2>Student Records</h2>
       <p>View-only access. If you require changes, please contact the Administrator.</p>
-      
+
       <div class="table-responsive">
         <table id="ledgerTable">
-          <caption>Financial Ledger showing student tuition, payments, and current balance.</caption>
+          <caption>Student profiles, grades and financial statements.</caption>
           <thead>
             <tr>
               <th scope="col">Student ID</th>
               <th scope="col">Name</th>
-              <th scope="col">Total Tuition</th>
-              <th scope="col">Amount Paid</th>
+              <th scope="col">Form</th>
+              <th scope="col">Overall Average</th>
               <th scope="col">Balance</th>
               <th scope="col">Status</th>
+              <th scope="col">Profile</th>
             </tr>
           </thead>
           <tbody id="ledgerBody">
             <tr>
-              <td colspan="6" class="text-center">Loading records...</td>
+              <td colspan="7" class="text-center">Loading records...</td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <!-- showProfile() writes one student's profile, grades and statement here -->
+      <article id="profile"></article>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports">
+      <h2>Reports</h2>
+
+      <div>
+        <label for="reportForm">Form:</label>
+        <select id="reportForm" onchange="buildReports()"></select>
+      </div>
+
+      <div>
+        <label for="reportSubject">Subject:</label>
+        <select id="reportSubject" onchange="buildReports()"></select>
+      </div>
+
+      <!-- buildReports() fills these three summary tables -->
+      <h3>Average Score by Subject</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Subject</th>
+            <th scope="col">Scores Counted</th>
+            <th scope="col">Average</th>
+            <th scope="col">Grade</th>
+          </tr>
+        </thead>
+        <tbody id="subjectReport"></tbody>
+      </table>
+
+      <h3>Grade Distribution</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Grade</th>
+            <th scope="col">Number of Scores</th>
+            <th scope="col">Percent of Scores</th>
+          </tr>
+        </thead>
+        <tbody id="gradeReport"></tbody>
+      </table>
+
+      <h3>Fee Status</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Status</th>
+            <th scope="col">Number of Students</th>
+            <th scope="col">Percent of Students</th>
+          </tr>
+        </thead>
+        <tbody id="feeReport"></tbody>
+      </table>
     </section>
 
   </main>
 
-  <footer>
-    <p>&copy; 2026 DeCarteret College | CIT2011 Web Programming Group Project</p>
+  <footer class="footer">
+    <h3>Aedificamus, We Are Building</h3>
+    <p>&copy; DeCarteret College, 2026. All Rights Reserved</p>
   </footer>
 
- 
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
+  <script src="../JS/calculations.js"></script>
   <script src="../JS/viewer.js"></script>
 </body>
+
 </html>
-
-
-   
- 

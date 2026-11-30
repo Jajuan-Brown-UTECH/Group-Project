@@ -1,3 +1,11 @@
+<!--Name of Group Members:
+Jajuan Brown (2504721)
+Jordon Cameron (2507369)
+Mowaine Spaulding (2504345)
+Raeshana Brown (2505929)
+Shanoy Smellie (2504660)
+Zaid Burrell (2505162) -->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,7 +24,7 @@
     rel="stylesheet">
 </head>
 
-<body>
+<body onload="checkAccess(['admin'])">
   <header id="header">
     <div id="page-name">
       <div id="page-name-left">
@@ -41,6 +49,8 @@
         <a href="#students">Students</a>
         <a href="#enrollment">Enrollment</a>
         <a href="#academic">Grades</a>
+        <a href="finance.html">Finance</a>
+        <a href="login.html" onclick="logout()">Logout</a>
       </nav>
     </div>
 
@@ -204,6 +214,8 @@
     <p>© decarteret College, 2026. All Rights Reserved</p>
   </footer>
 
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
   <script src="../JS/admin.js"></script>
 </body>
 

@@ -1,119 +1,249 @@
-document.addEventListener("DOMContentLoaded", function() {
-    
-    
-    if (!localStorage.getItem("students")) {
-        localStorage.setItem("students", JSON.stringify([
-            { id: "STU001", name: "Alice Smith", tuitionFee: 5000 },
-            { id: "STU002", name: "Bob Jones", tuitionFee: 4500 },
-            { id: "STU003", name: "Charlie Brown", tuitionFee: 6000 }
-        ]));
-        localStorage.setItem("payments", JSON.stringify([
-            { paymentId: "PAY001", studentId: "STU001", amount: 2000 }
-        ]));
-    }
-    
+/*
+Name of Group Members:
+Jajuan Brown (2504721)
+Jordon Cameron (2507369)
+Mowaine Spaulding (2504345)
+Raeshana Brown (2505929)
+Shanoy Smellie (2504660)
+Zaid Burrell (2505162)
 
-    
-    loadViewerLedger();
+viewer.js - read-only search and reports
+Load after database.js, auth.js and calculations.js.
+This file only reads saved data. It never saves anything.
+*/
 
-    
-    document.getElementById("searchInput").addEventListener("keyup", filterLedger);
-    document.getElementById("statusFilter").addEventListener("change", filterLedger);
-    document.getElementById("printBtn").addEventListener("click", triggerPrint);
+var viewerStudents = readList("students");
+var viewerGrades = readList("grades");
+var viewerPayments = readList("payments");
 
-function triggerPrint() {
-    window.print();
+//Called by <body onload>
+function startViewer() {
+  var user = checkAccess(["viewer"]);
+
+  if (user == null) {
+    return;
+  }
+
+  //Fill the report filters
+  var formOptions = "<option value=''>All Forms</option>";
+
+  for (var i = 0; i < formValues.length; i++) {
+    formOptions = formOptions + "<option value='" + formValues[i] + "'>Form " + formLabels[i] + "</option>";
+  }
+
+  var subjectOptions = "<option value=''>All Subjects</option>";
+
+  for (var j = 0; j < subjectList.length; j++) {
+    subjectOptions = subjectOptions + "<option value='" + subjectList[j] + "'>" + subjectList[j] + "</option>";
+  }
+
+  document.getElementById("reportForm").innerHTML = formOptions;
+  document.getElementById("reportSubject").innerHTML = subjectOptions;
+
+  runSearch();
+  buildReports();
 }
-    
-   
-    document.getElementById("logoutBtn").addEventListener("click", handleLogout);
-});
 
+//---------- Search ----------
 
-function loadViewerLedger() {
-    let students = JSON.parse(localStorage.getItem("students")) || [];
-    let payments = JSON.parse(localStorage.getItem("payments")) || [];
-    let tableBody = document.getElementById("ledgerBody");
-    
-    tableBody.innerHTML = "";
+//Lists active students that match the search box and status filter
+function runSearch() {
+  var search = document.getElementById("searchInput").value.trim().toLowerCase();
+  var statusFilter = document.getElementById("statusFilter").value;
+  var rows = "";
 
-    if (students.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="6" ">No financial records available.</td></tr>`;
-        return;
+  for (var i = 0; i < viewerStudents.length; i++) {
+    var s = viewerStudents[i];
+
+    if (s.status == "Active") {
+      var status = getPaymentStatus(s, viewerPayments);
+      var matchesSearch = s.studentId.toLowerCase().indexOf(search) >= 0 || s.name.toLowerCase().indexOf(search) >= 0;
+      var matchesStatus = statusFilter == "All" || statusFilter == status;
+
+      if (matchesSearch && matchesStatus) {
+        rows = rows + "<tr>";
+        rows = rows + "<td>" + s.studentId + "</td>";
+        rows = rows + "<td>" + safeText(s.name) + "</td>";
+        rows = rows + "<td>" + getFormLabel(s.form) + "</td>";
+        rows = rows + "<td>" + getOverallAverage(s.studentId, viewerGrades) + "%</td>";
+        rows = rows + "<td>" + formatMoney(getBalance(s, viewerPayments)) + "</td>";
+        rows = rows + "<td><span class='status-badge status-" + status.toLowerCase() + "'>" + status + "</span></td>";
+        rows = rows + "<td><button type='button' onclick=\"showProfile('" + s.studentId + "')\">View</button></td>";
+        rows = rows + "</tr>";
+      }
     }
+  }
 
-    students.forEach(function(student) {
-        let currentId = student.studentId || student.id || student.studentID || "Unknown ID";
-        let currentName = student.name || student.fullName || "Unknown Name";
-        let tuition = student.tuitionFee || 50000; 
-        
-        let studentPayments = payments.filter(p => p.studentId === currentId);
-        let totalPaid = studentPayments.reduce((sum, p) => sum + p.amount, 0);
-        
-        let balance = tuition - totalPaid;
-        
-        let status = "Outstanding";
-        if (balance <= 0) {
-            status = "Paid";
-        } else if (totalPaid > 0) {
-            status = "Pending";
+  if (rows == "") {
+    rows = "<tr><td colspan='7'>No records match your search.</td></tr>";
+  }
+
+  document.getElementById("ledgerBody").innerHTML = rows;
+}
+
+//Shows one student's personal details, grades and financial statement together
+function showProfile(studentId) {
+  var s = null;
+
+  for (var i = 0; i < viewerStudents.length; i++) {
+    if (viewerStudents[i].studentId == studentId) {
+      s = viewerStudents[i];
+    }
+  }
+
+  //Grade rows: one per subject the student has scores in
+  var gradeRows = "";
+
+  for (var j = 0; j < subjectList.length; j++) {
+    var scores = getSubjectScores(studentId, subjectList[j], viewerGrades);
+
+    if (scores.length > 0) {
+      var average = getAverage(scores);
+      gradeRows = gradeRows + "<tr><td>" + subjectList[j] + "</td><td>" + average + "%</td><td>" + getLetterGrade(average) + "</td></tr>";
+    }
+  }
+
+  if (gradeRows == "") {
+    gradeRows = "<tr><td colspan='3'>No grades yet.</td></tr>";
+  }
+
+  //Payment rows
+  var paymentRows = "";
+
+  for (var k = 0; k < viewerPayments.length; k++) {
+    if (viewerPayments[k].studentId == studentId) {
+      paymentRows = paymentRows + "<tr><td>" + viewerPayments[k].date + "</td><td>" + formatMoney(viewerPayments[k].amount) + "</td></tr>";
+    }
+  }
+
+  if (paymentRows == "") {
+    paymentRows = "<tr><td colspan='2'>No payments yet.</td></tr>";
+  }
+
+  var status = getPaymentStatus(s, viewerPayments);
+  var profile = "";
+
+  profile = profile + "<h2>Student Profile</h2>";
+  profile = profile + "<p><b>ID:</b> " + s.studentId + " &nbsp; <b>Name:</b> " + safeText(s.name) + "</p>";
+  profile = profile + "<p><b>Email:</b> " + safeText(s.email) + " &nbsp; <b>Phone:</b> " + safeText(s.phone) + "</p>";
+  profile = profile + "<p><b>Form:</b> " + getFormLabel(s.form) + " &nbsp; <b>Class:</b> " + safeText(s.classId) + " &nbsp; <b>Cohort:</b> " + safeText(s.cohort) + " &nbsp; <b>Semester:</b> " + safeText(s.semester) + "</p>";
+
+  profile = profile + "<h3>Grades</h3>";
+  profile = profile + "<table><tr><th>Subject</th><th>Average</th><th>Grade</th></tr>" + gradeRows + "</table>";
+  profile = profile + "<p><b>Overall Average:</b> " + getOverallAverage(studentId, viewerGrades) + "%</p>";
+
+  profile = profile + "<h3>Financial Statement</h3>";
+  profile = profile + "<p><b>Tuition:</b> " + formatMoney(getTuition(s)) + " &nbsp; <b>Paid:</b> " + formatMoney(getAmountPaid(studentId, viewerPayments)) + " &nbsp; <b>Balance:</b> " + formatMoney(getBalance(s, viewerPayments)) + " <span class='status-badge status-" + status.toLowerCase() + "'>" + status + "</span></p>";
+  profile = profile + "<table><tr><th>Date</th><th>Amount</th></tr>" + paymentRows + "</table>";
+
+  profile = profile + "<button type='button' onclick='closeProfile()'>Close</button>";
+
+  document.getElementById("profile").innerHTML = profile;
+  document.getElementById("profile").style.display = "block";
+}
+
+function closeProfile() {
+  document.getElementById("profile").innerHTML = "";
+  document.getElementById("profile").style.display = "none";
+}
+
+//---------- Reports ----------
+
+//Works out a percentage rounded to 1 decimal place (0 if total is 0)
+function getPercent(count, total) {
+  if (total == 0) {
+    return 0;
+  }
+
+  return Math.round((count / total) * 1000) / 10;
+}
+
+//Refills the three summary tables using the form and subject filters
+function buildReports() {
+  var form = document.getElementById("reportForm").value;
+  var subject = document.getElementById("reportSubject").value;
+  var reportStudents = [];
+  var reportGrades = [];
+
+  //Active students in the chosen form
+  for (var i = 0; i < viewerStudents.length; i++) {
+    if (viewerStudents[i].status == "Active" && (form == "" || viewerStudents[i].form == form)) {
+      reportStudents.push(viewerStudents[i]);
+    }
+  }
+
+  //Their grades in the chosen subject
+  for (var j = 0; j < viewerGrades.length; j++) {
+    for (var k = 0; k < reportStudents.length; k++) {
+      if (viewerGrades[j].studentId == reportStudents[k].studentId && (subject == "" || viewerGrades[j].module == subject)) {
+        reportGrades.push(viewerGrades[j]);
+      }
+    }
+  }
+
+  //Table 1: average score for each subject
+  var subjectRows = "";
+
+  for (var a = 0; a < subjectList.length; a++) {
+    if (subject == "" || subjectList[a] == subject) {
+      var scores = [];
+
+      for (var b = 0; b < reportGrades.length; b++) {
+        if (reportGrades[b].module == subjectList[a]) {
+          scores.push(reportGrades[b].score);
         }
+      }
 
-        let rowHTML = `
-            <tr>
-                <td>${currentId}</td>
-                <td>${currentName}</td>
-                <td>$${tuition.toFixed(2)}</td>
-                <td>$${totalPaid.toFixed(2)}</td>
-                <td>$${balance.toFixed(2)}</td>
-                <td><span class="status-badge status-${status.toLowerCase()}">${status}</span></td>
-            </tr>
-        `;
-        tableBody.innerHTML += rowHTML;
-    });
-}
+      var average = getAverage(scores);
+      var letter = "-";
 
-// SEARCH AND FILTER LOGIC
-function filterLedger() {
-    let search = document.getElementById("searchInput").value.toLowerCase();
-    let statusFilter = document.getElementById("statusFilter").value;
-    
-    let rows = document.getElementById("ledgerBody").getElementsByTagName("tr");
+      if (scores.length > 0) {
+        letter = getLetterGrade(average);
+      }
 
-    for (let row of rows) {
-        if (row.cells.length < 6) continue;
-
-        let id = row.cells[0].innerText.toLowerCase();
-        let name = row.cells[1].innerText.toLowerCase();
-        let status = row.cells[5].innerText;
-
-        let matchesSearch = id.includes(search) || name.includes(search);
-        let matchesStatus = (statusFilter === "All" || status === statusFilter);
-
-        if (matchesSearch && matchesStatus) {
-            row.style.display = ""; 
-        } else {
-            row.style.display = "none"; 
-        }
+      subjectRows = subjectRows + "<tr><td>" + subjectList[a] + "</td><td>" + scores.length + "</td><td>" + average + "%</td><td>" + letter + "</td></tr>";
     }
-}
+  }
 
-// SESSION & LOGOUT
-function handleLogout(event) {
-    if(event) event.preventDefault(); 
-    
-    let confirmLogout = confirm("Are you sure you want to log out?");
-    if (confirmLogout) {
-        sessionStorage.removeItem("currentUserRole");
-        sessionStorage.removeItem("currentUser");
-        window.location.href = "login.html";
+  document.getElementById("subjectReport").innerHTML = subjectRows;
+
+  //Table 2: how many scores fall in each letter grade
+  var letters = ["A", "B", "C", "D", "F"];
+  var gradeRows = "";
+
+  for (var c = 0; c < letters.length; c++) {
+    var count = 0;
+
+    for (var d = 0; d < reportGrades.length; d++) {
+      if (getLetterGrade(reportGrades[d].score) == letters[c]) {
+        count++;
+      }
     }
+
+    gradeRows = gradeRows + "<tr><td>" + letters[c] + "</td><td>" + count + "</td><td>" + getPercent(count, reportGrades.length) + "%</td></tr>";
+  }
+
+  gradeRows = gradeRows + "<tr><td><b>Total</b></td><td><b>" + reportGrades.length + "</b></td><td></td></tr>";
+
+  document.getElementById("gradeReport").innerHTML = gradeRows;
+
+  //Table 3: fee status of the chosen students
+  var statuses = ["Paid", "Pending", "Outstanding"];
+  var feeRows = "";
+
+  for (var e = 0; e < statuses.length; e++) {
+    var statusCount = 0;
+
+    for (var f = 0; f < reportStudents.length; f++) {
+      if (getPaymentStatus(reportStudents[f], viewerPayments) == statuses[e]) {
+        statusCount++;
+      }
+    }
+
+    feeRows = feeRows + "<tr><td><span class='status-badge status-" + statuses[e].toLowerCase() + "'>" + statuses[e] + "</span></td><td>" + statusCount + "</td><td>" + getPercent(statusCount, reportStudents.length) + "%</td></tr>";
+  }
+
+  feeRows = feeRows + "<tr><td><b>Total</b></td><td><b>" + reportStudents.length + "</b></td><td></td></tr>";
+
+  document.getElementById("feeReport").innerHTML = feeRows;
 }
-        
-
-
-
-  
- 
-    
-    

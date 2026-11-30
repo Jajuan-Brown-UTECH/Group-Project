@@ -1,3 +1,13 @@
+/*
+Name of Group Members:
+Jajuan Brown (2504721)
+Jordon Cameron (2507369)
+Mowaine Spaulding (2504345)
+Raeshana Brown (2505929)
+Shanoy Smellie (2504660)
+Zaid Burrell (2505162)
+*/
+
 main {
     padding: 20px;
     max-width: 1000px;
@@ -155,5 +165,84 @@ caption {
     border: 1px solid black;
     padding: 8px;
     color: black ; 
+  }
+}
+
+
+/* Status labels: Outstanding flashes to catch the eye */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 15px;
+}
+
+.status-outstanding {
+  animation: flash 1.2s infinite;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Messages under the payment form */
+.message {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.success {
+  color: green;
+}
+
+.error {
+  color: red;
+}
+
+/* Wide tables scroll sideways on phones */
+.table-responsive {
+  display: block;
+  overflow-x: auto;
+}
+
+/* Student profile on the viewer page */
+#profile {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: white;
+  border-top: 5px solid rgb(127, 32, 175);
+  line-height: 1.8;
+}
+
+/* Space above each report table */
+#reports h3 {
+  margin-top: 20px;
+}
+
+@media print {
+  .status-outstanding {
+    animation: none;
+  }
+
+  /*Keep the school name on the printout but hide the links and footer.
+    Ids and classes are needed: general.css styles #header nav and .footer.*/
+  #navigation,
+  #header nav,
+  .footer {
+    display: none;
+  }
+
+  #reports {
+    display: none;
   }
 }

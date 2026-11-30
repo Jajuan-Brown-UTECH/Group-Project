@@ -1,3 +1,11 @@
+<!--Name of Group Members:
+Jajuan Brown (2504721)
+Jordon Cameron (2507369)
+Mowaine Spaulding (2504345)
+Raeshana Brown (2505929)
+Shanoy Smellie (2504660)
+Zaid Burrell (2505162) -->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,44 +13,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Finance</title>
-  <link rel="stylesheet" href="../CSS/reports.css">
   <link rel="stylesheet" href="../CSS/general.css">
+  <link rel="stylesheet" href="../CSS/reports.css">
+
+  <!--Grenze Gotisch-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@100..900&family=Headland+One&display=swap"
+    rel="stylesheet">
 </head>
-<body>
+
+<body onload="startFinance()">
 
   <!-- HEADER -->
-   <header id="admin-header">
+  <header id="header">
     <div id="page-name">
-      <img src="../ASSETS/icons/DC_Logo.jpg" alt="school-logo" id="logo">
-      <div id="page-headers">
-        <h1>deCartet College</h1>
-        <h2>Admin Dashboard</h2>
+      <div id="page-name-left">
+        <div id="img-container">
+          <a href="../index.html"> <img src="../ASSETS/icons/DC_Logo.jpg" alt="school-logo" id="logo"></a>
+          <div class="tooltip">Home</div>
+        </div>
+        <div id="page-headers">
+          <h1>DeCarteret College</h1>
+          <h2>Mandeville, Manchester, Jamaica</h2>
+        </div>
       </div>
+
+      <h1 id="title-h1">Financial Ledger</h1>
+
+      <div id="motto">Aedificamus, We Are Building</div>
     </div>
+
     <div id="navigation">
       <nav>
-        <ul>
-        <li><a href="admin.html">Admin Dashboard</a></li>
-        <li><a href="teacher.html">Teacher Portal</a></li>
-        <li><a href="viewer.html">Read-Only Viewer</a></li>
-        <li><a href="#" id="logoutBtn">Logout</a></li>
-      </ul>
+        <a href="admin.html">Admin Dashboard</a>
+        <a href="login.html" onclick="logout()">Logout</a>
       </nav>
     </div>
   </header>
 
   <main>
-    
+
     <!-- SEARCH & FILTER CONTROLS -->
     <section>
       <div>
         <label for="searchInput">Search Student:</label>
-        <input type="text" id="searchInput" placeholder="Enter Student ID or Name...">
+        <input type="text" id="searchInput" placeholder="Enter Student ID or Name..." oninput="loadLedger()">
       </div>
 
       <div>
         <label for="statusFilter">Filter Status:</label>
-        <select id="statusFilter">
+        <select id="statusFilter" onchange="loadLedger()">
           <option value="All">All Statuses</option>
           <option value="Paid">Paid</option>
           <option value="Pending">Pending</option>
@@ -51,15 +72,15 @@
       </div>
 
       <div>
-        <button type="button" id="printBtn">Print Report</button>
+        <button type="button" onclick="window.print()">Print Report</button>
       </div>
     </section>
 
     <!-- FINANCIAL LEDGER -->
     <section>
       <h2>Student Financial Ledger</h2>
-      
-      <div>
+
+      <div class="table-responsive">
         <table id="ledgerTable">
           <caption>Financial Ledger showing absolute tuition, payments, and balance statuses.</caption>
           <thead>
@@ -86,28 +107,55 @@
     <section class="admin-only">
       <h2>Record a Payment Transaction</h2>
       <p>Enter the student's ID and the amount received to update their ledger automatically.</p>
-      
-      <form id="paymentForm">
+
+      <form id="paymentForm" onsubmit="return recordPayment();">
         <div>
           <label for="payStudentId">Student ID:</label>
-          <input type="text" id="payStudentId" placeholder="e.g., STU001" required>
+          <input type="text" id="payStudentId" placeholder="e.g., STU1" required>
         </div>
 
         <div>
-          <label for="payAmount">Payment Amount ($):</label>
+          <label for="payAmount">Payment Amount (J$):</label>
           <input type="number" id="payAmount" placeholder="0.00" min="1" step="0.01" required>
         </div>
 
         <button type="submit">Submit Payment</button>
       </form>
+
+      <p id="paymentMessage"></p>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section class="admin-only">
+      <h2>Transactions</h2>
+
+      <div class="table-responsive">
+        <table>
+          <caption>Every payment recorded</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Student ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="transactionBody"></tbody>
+        </table>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>&copy; 2026 DeCarteret College | CIT2011 Web Programming Group Project</p>
+  <footer class="footer">
+    <h3>Aedificamus, We Are Building</h3>
+    <p>&copy; DeCarteret College, 2026. All Rights Reserved</p>
   </footer>
 
+  <script src="../JS/database.js"></script>
+  <script src="../JS/auth.js"></script>
   <script src="../JS/finance.js"></script>
 </body>
+
 </html>
