@@ -9,9 +9,9 @@ Zaid Burrell (2505162)
 */
 
 main {
-    padding: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 #admin-header {
@@ -32,139 +32,144 @@ main {
 
 
 section {
-    background-color: rgb(229, 222, 234);
-    padding: 15px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
+  background-color: rgb(229, 222, 234);
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
 }
 
 
 section div {
-    display: inline-block;
-    margin-right: 15px;
-    margin-bottom: 10px;
+  display: inline-block;
+  margin-right: 15px;
+  margin-bottom: 10px;
 }
 
 label {
-    font-weight: bold;
-    margin-right: 5px;
+  font-weight: bold;
+  margin-right: 5px;
 }
 
-input, select {
-    padding: 5px;
-    border: 1px solid #999;
+input,
+select {
+  padding: 5px;
+  border: 1px solid #999;
 }
 
 
 button {
-    background-color: rgb(127, 32, 175); 
-    color: white;
-    padding: 8px 15px;
-    border: none;
-    cursor: pointer;
+  background-color: rgb(127, 32, 175);
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  cursor: pointer;
 }
 
 button:hover {
-    background-color: darkpurple;
+  background-color: darkpurple;
 }
 
 
 table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
 }
 
-th, td {
-    border: 1px solid #ccc;
-    padding: 10px;
-    text-align: left;
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
 }
 
 th {
-    background-color:  rgb(127, 32, 175);
-    color: white;
+  background-color: rgb(127, 32, 175);
+  color: white;
 }
 
 caption {
-    font-weight: bold;
-    margin-bottom: 10px;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
 
 .status-paid {
-    color: green;
-    font-weight: bold;
+  color: green;
+  font-weight: bold;
 }
 
 .status-pending {
-    color: orange;
-    font-weight: bold;
+  color: orange;
+  font-weight: bold;
 }
 
 .status-outstanding {
-    color: red;
-    font-weight: bold;
+  color: red;
+  font-weight: bold;
 }
 
 
 .payment-entry {
-    background-color: #f4f4f4;
-    padding: 15px;
-    margin-top: 30px;
-    border: 1px solid #ccc;
+  background-color: #f4f4f4;
+  padding: 15px;
+  margin-top: 30px;
+  border: 1px solid #ccc;
 }
 
 .payment-entry div {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .text-center {
   text-align: center;
-} 
+}
 
 #ledgerBody {
   text-align: center;
 }
 
 @media print {
+
   /* Hide the Search & Filter box*/
-  main > section:first-of-type {
+  main>section:first-of-type {
     display: none;
   }
 
   #paymentForm {
-    display: none ;
+    display: none;
   }
 
 
   section.admin-only {
-    display: none ;
+    display: none;
   }
 
 
-  nav, button,
+  nav,
+  button,
   #logoutBtn {
     display: none;
   }
 
-  
+
   header {
     box-shadow: none;
-    border-bottom: 2px solid black; 
+    border-bottom: 2px solid black;
     margin-bottom: 20px;
   }
 
-  
+
   table {
     width: 100%;
     border-collapse: collapse;
   }
 
-  th, td {
+  th,
+  td {
     border: 1px solid black;
     padding: 8px;
-    color: black ; 
+    color: black;
   }
 }
 
