@@ -1,197 +1,264 @@
-/*
-Name of Group Members:
-Jajuan Brown (2504721)
-Jordon Cameron (2507369)
-Mowaine Spaulding (2504345)
-Raeshana Brown (2505929)
-Shanoy Smellie (2504660)
-Zaid Burrell (2505162)
+document.addEventListener("DOMContentLoaded", () => {
 
-finance.js - financial ledger
-Load after database.js and auth.js.
-Shows each student's tuition, payments, balance and status,
-and lets the admin record and delete payments.
-*/
+    // Initialize sample data
+    if (!localStorage.getItem("students")) {
 
-var financeStudents = readList("students");
-var financePayments = readList("payments");
+        localStorage.setItem("students", JSON.stringify([
+            { id: "STU001", name: "Alice Smith", tuitionFee: 5000 },
+            { id: "STU002", name: "Bob Jones", tuitionFee: 4500 },
+            { id: "STU003", name: "Charlie Brown", tuitionFee: 6000 }
+        ]));
 
-//Called by <body onload>
-function startFinance() {
-  var user = checkAccess(["admin"]);
-
-  if (user == null) {
-    return;
-  }
-
-  loadLedger();
-  loadTransactions();
-}
-
-//Finds a student by ID (null if not found)
-function findFinanceStudent(id) {
-  for (var i = 0; i < financeStudents.length; i++) {
-    if (financeStudents[i].studentId.toLowerCase() == id.toLowerCase()) {
-      return financeStudents[i];
+        localStorage.setItem("payments", JSON.stringify([
+            { paymentId: "PAY001", studentId: "STU001", amount: 2000 }
+        ]));
     }
-  }
 
-  return null;
+    loadLedger();
+
+    document.getElementById("searchInput")
+        .addEventListener("keyup", filterLedger);
+
+    document.getElementById("statusFilter")
+        .addEventListener("change", filterLedger);
+
+    document.getElementById("printBtn")
+        .addEventListener("click", () => window.print());
+
+    document.getElementById("paymentForm")
+        .addEventListener("submit", handlePaymentSubmit);
+
+    document.getElementById("logoutBtn")
+        .addEventListener("click", handleLogout);
+});
+
+
+// =========================================
+// STUDENT HELPER FUNCTIONS
+// =========================================
+
+function getStudentId(student) {
+    return student.studentId ||
+           student.id ||
+           student.studentID ||
+           "Unknown ID";
 }
 
-//Builds the ledger table, using the search box and the status filter
+function getStudentName(student) {
+    return student.name ||
+           student.fullName ||
+           student.studentName ||
+           "Unknown Name";
+}
+
+function getStudentTuition(student) {
+    return Number(student.tuitionFee) || 5000;
+}
+
+function getStudentPayments(studentId, payments) {
+    return payments.filter(
+        payment => payment.studentId === studentId
+    );
+}
+
+function calculateStatus(balance, totalPaid) {
+
+    if (balance <= 0) return "Paid";
+
+    if (totalPaid > 0) return "Pending";
+
+    return "Outstanding";
+}
+
+
+// =========================================
+// LOAD LEDGER
+// =========================================
+
 function loadLedger() {
-  var search = document.getElementById("searchInput").value.trim().toLowerCase();
-  var statusFilter = document.getElementById("statusFilter").value;
-  var rows = "";
 
-  for (var i = 0; i < financeStudents.length; i++) {
-    var s = financeStudents[i];
+    const students =
+        JSON.parse(localStorage.getItem("students")) || [];
 
-    //Only active students are billed
-    if (s.status == "Active") {
-      var status = getPaymentStatus(s, financePayments);
-      var matchesSearch = s.studentId.toLowerCase().indexOf(search) >= 0 || s.name.toLowerCase().indexOf(search) >= 0;
-      var matchesStatus = statusFilter == "All" || statusFilter == status;
+    const payments =
+        JSON.parse(localStorage.getItem("payments")) || [];
 
-      if (matchesSearch && matchesStatus) {
-        rows = rows + "<tr>";
-        rows = rows + "<td>" + s.studentId + "</td>";
-        rows = rows + "<td>" + safeText(s.name) + "</td>";
-        rows = rows + "<td>" + formatMoney(getTuition(s)) + "</td>";
-        rows = rows + "<td>" + formatMoney(getAmountPaid(s.studentId, financePayments)) + "</td>";
-        rows = rows + "<td>" + formatMoney(getBalance(s, financePayments)) + "</td>";
-        rows = rows + "<td><span class='status-badge status-" + status.toLowerCase() + "'>" + status + "</span></td>";
-        rows = rows + "<td class='admin-only'><button type='button' onclick=\"fillPayment('" + s.studentId + "')\">Record Payment</button></td>";
-        rows = rows + "</tr>";
-      }
-    }
-  }
+    const tableBody =
+        document.getElementById("ledgerBody");
 
-  if (rows == "") {
-    rows = "<tr><td colspan='7'>No financial records found.</td></tr>";
-  }
+    tableBody.innerHTML = "";
 
-  document.getElementById("ledgerBody").innerHTML = rows;
-}
+    if (students.length === 0) {
 
-//Puts the student's ID into the payment form and moves the cursor to the amount
-function fillPayment(studentId) {
-  document.getElementById("payStudentId").value = studentId;
-  document.getElementById("payAmount").focus();
-}
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    No student records found.
+                </td>
+            </tr>
+        `;
 
-//Called by the payment form
-function recordPayment() {
-  var studentId = document.getElementById("payStudentId").value.trim();
-  var amount = parseFloat(document.getElementById("payAmount").value);
-  var message = document.getElementById("paymentMessage");
-  var student = findFinanceStudent(studentId);
-
-  message.className = "message error";
-
-  //Validation
-  if (student == null || student.status != "Active") {
-    message.innerHTML = "No active student has the ID " + safeText(studentId) + ".";
-    return false;
-  }
-
-  if (isNaN(amount) || amount <= 0) {
-    message.innerHTML = "Please enter an amount greater than 0.";
-    return false;
-  }
-
-  var balance = getBalance(student, financePayments);
-
-  if (balance <= 0) {
-    message.innerHTML = safeText(student.name) + " has already paid in full.";
-    return false;
-  }
-
-  if (amount > balance) {
-    message.innerHTML = "The amount is more than the balance of " + formatMoney(balance) + ".";
-    return false;
-  }
-
-  //Save the payment
-  var today = new Date();
-  var month = today.getMonth() + 1;
-  var day = today.getDate();
-
-  if (month < 10) {
-    month = "0" + month;
-  }
-
-  if (day < 10) {
-    day = "0" + day;
-  }
-
-  financePayments.push({
-    paymentId: Date.now(),
-    studentId: student.studentId,
-    amount: amount,
-    date: today.getFullYear() + "-" + month + "-" + day
-  });
-
-  writeList("payments", financePayments);
-
-  message.innerHTML = formatMoney(amount) + " recorded for " + safeText(student.name) + ". Status: " + getPaymentStatus(student, financePayments) + ".";
-  message.className = "message success";
-
-  document.getElementById("paymentForm").reset();
-  loadLedger();
-  loadTransactions();
-  return false;
-}
-
-//Builds the transactions table
-function loadTransactions() {
-  var rows = "";
-
-  for (var i = 0; i < financePayments.length; i++) {
-    var p = financePayments[i];
-    var student = findFinanceStudent(p.studentId);
-    var name = "Unknown";
-
-    if (student != null) {
-      name = safeText(student.name);
+        return;
     }
 
-    rows = rows + "<tr>";
-    rows = rows + "<td>" + p.date + "</td>";
-    rows = rows + "<td>" + p.studentId + "</td>";
-    rows = rows + "<td>" + name + "</td>";
-    rows = rows + "<td>" + formatMoney(p.amount) + "</td>";
-    rows = rows + "<td><button type='button' onclick='deletePayment(" + p.paymentId + ")'>Delete</button></td>";
-    rows = rows + "</tr>";
-  }
+    students.forEach(student => {
 
-  if (rows == "") {
-    rows = "<tr><td colspan='5'>No payments recorded.</td></tr>";
-  }
+        const id = getStudentId(student);
+        const name = getStudentName(student);
+        const tuition = getStudentTuition(student);
 
-  document.getElementById("transactionBody").innerHTML = rows;
+        const studentPayments =
+            getStudentPayments(id, payments);
+
+        const totalPaid =
+            studentPayments.reduce(
+                (sum, p) => sum + Number(p.amount),
+                0
+            );
+
+        const balance = tuition - totalPaid;
+
+        const status =
+            calculateStatus(balance, totalPaid);
+
+        tableBody.innerHTML += `
+            <tr>
+                <td>${id}</td>
+                <td>${name}</td>
+                <td>$${tuition.toFixed(2)}</td>
+                <td>$${totalPaid.toFixed(2)}</td>
+                <td>$${balance.toFixed(2)}</td>
+                <td>
+                    <span class="status-badge status-${status.toLowerCase()}">
+                        ${status}
+                    </span>
+                </td>
+                <td class="admin-only">
+                    <button class="btn-pay-quick" data-id="${id}">
+                        Record Payment
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+
+    attachQuickPayListeners();
+    checkUserRole();
 }
 
-//Removes a payment after the admin confirms
-function deletePayment(paymentId) {
-  var choice = window.confirm("Delete this payment? The student's balance will go back up.");
 
-  if (choice == false) {
-    return;
-  }
+// =========================================
+// PAYMENT SUBMISSION
+// =========================================
 
-  var newPayments = [];
+function handlePaymentSubmit(event) {
 
-  for (var i = 0; i < financePayments.length; i++) {
-    if (financePayments[i].paymentId != paymentId) {
-      newPayments.push(financePayments[i]);
+    event.preventDefault();
+
+    const studentId = document.getElementById("payStudentId").value.trim();
+    const amount = parseFloat(document.getElementById("payAmount").value);
+
+    if (!studentId || isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid Student ID and amount.");
+        return;
     }
-  }
 
-  financePayments = newPayments;
-  writeList("payments", financePayments);
+    const payments = JSON.parse(localStorage.getItem("payments")) || [];
 
-  loadLedger();
-  loadTransactions();
+    payments.push({
+        paymentId: "PAY" + Date.now(),
+        studentId,
+        amount,
+        date: new Date().toISOString().split("T")[0]
+    });
+
+    localStorage.setItem("payments", JSON.stringify(payments));
+
+    document.getElementById("paymentForm").reset();
+
+    alert(`Payment of $${amount.toFixed(2)} recorded.`);
+    loadLedger();
 }
+
+// =========================================
+// QUICK PAY BUTTONS
+// =========================================
+
+function attachQuickPayListeners() {
+
+    document.querySelectorAll(".btn-pay-quick").forEach(button => {
+
+        button.addEventListener("click", event => {
+
+            document.getElementById("payStudentId").value =
+                event.target.dataset.id;
+
+            document.getElementById("payAmount").focus();
+
+            document.getElementById("paymentForm")
+                .scrollIntoView({ behavior: "smooth" });
+        });
+    });
+}
+
+// =========================================
+// SEARCH & FILTER
+// =========================================
+
+function filterLedger() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filter = document.getElementById("statusFilter").value;
+
+    const rows = document.querySelectorAll("#ledgerBody tr");
+
+    rows.forEach(row => {
+
+        const id = row.cells[0].innerText.toLowerCase();
+        const name = row.cells[1].innerText.toLowerCase();
+        const status = row.cells[5].innerText;
+
+        const show =
+            (id.includes(search) || name.includes(search)) &&
+            (filter === "All" || status === filter);
+
+        row.style.display = show ? "" : "none";
+    });
+}
+
+// =========================================
+// ROLE CHECK
+// =========================================
+
+function checkUserRole() {
+
+    if (sessionStorage.getItem("currentUserRole") === "Viewer") {
+
+        document.querySelectorAll(".admin-only")
+            .forEach(item => item.style.display = "none");
+    }
+}
+
+
+// =========================================
+// LOGOUT
+// =========================================
+
+function handleLogout() {
+
+    if (event) event.preventDefault();
+
+    if (confirm("Are you sure you want to log out?")) {
+
+        sessionStorage.removeItem("currentUserRole");
+        sessionStorage.removeItem("currentUser");
+
+        window.location.href = "../login.html";
+    }
+}
+
+
+    
+
