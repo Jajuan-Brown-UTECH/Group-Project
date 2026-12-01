@@ -144,6 +144,12 @@ button:hover {
   text-align: center;
   color: #552e84;
   box-sizing: border-box;
+
+  transition: background-color 0.25s;
+}
+#sec1 #navButtons a:hover{
+  color: #ffffff;
+  background-color: #48227d;
 }
 
 
@@ -182,6 +188,8 @@ button:hover {
   padding: 2rem;
   color: white;
   background-color: var(--header-color);
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .footer h3 {
