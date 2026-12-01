@@ -84,7 +84,6 @@
     .mainSection{
         flex-direction: column;
     }
-
     .sec1,
     .sec2{
         flex: 1 1 100%;
