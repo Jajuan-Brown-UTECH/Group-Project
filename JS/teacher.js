@@ -97,8 +97,6 @@ function findGrade(studentId, subject, assessment) {
   return null;
 }
 
-//---------- Grade Entry ----------
-
 //Runs when any of the three dropdowns change.
 //Students only load once a subject, form and assessment are all chosen.
 function loadGradeTable() {
