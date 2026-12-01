@@ -168,7 +168,7 @@ button:hover {
   box-sizing: border-box;
 }
 .header #sec2 #pageNav a{
-  flex: 0 1 150px;
+  flex: 0 1 clamp(120px, 20vw, 150px); /*Size change is here*/
   padding: 5px 15px;
   height: 30px;
   border: 2px solid #ffffff;
