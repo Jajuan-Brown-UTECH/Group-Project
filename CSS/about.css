@@ -8,11 +8,53 @@ Shanoy Smellie (2504660)
 Zaid Burrell (2505162)
 */
 
+html::-webkit-scrollbar{
+  display: none;
+}
+html{
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+body{
+  margin: 0;
+}
 /*Sections*/
 .mainSection {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 0;
+  height: auto;
+}
+.mainSection::-webkit-scrollbar{
+  display: none;
+}
+
+.header {
+  position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+#intro {
+  flex: 0 0 100vh;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+#achievements {
+  flex: 0 0 100vh;
+  height: 100vh;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.footer {
+  flex: 0 0 100vh;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .mainSection h1,
@@ -50,14 +92,14 @@ Zaid Burrell (2505162)
   content: "";
   position: absolute;
   inset: 0;
-  background:linear-gradient(to top, rgba(0,0,0,0.7), transparent 70%);
+  background:linear-gradient(to top, rgba(255, 255, 255, 1), transparent 10%);
   z-index: 1;
   pointer-events: none;
 }
 
 .imgText {
   position: absolute;
-  bottom: 10%;
+  bottom: 15%;
   left: 10%;
   width: 80%;
   color: white;
@@ -69,4 +111,84 @@ Zaid Burrell (2505162)
 }
 .imgText p {
   margin: 0;
+}
+
+/*=========Achievements=========*/
+#leftBiased{
+  flex-direction: row;
+}
+#rightBiased{
+  flex-direction: row-reverse;
+}
+#achievements{
+  width: 100%;
+  flex-flow: row nowrap;
+  display: flex;
+  overflow: auto hidden;
+
+  background-color: #552e84;
+  color: #ffffff;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+#achievements::-webkit-scrollbar{
+  display: none;
+}
+
+.achievementImage img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#leftBiased .achievementImage,
+#rightBiased .achievementImage{
+  position: relative;
+}
+
+#leftBiased .achievementImage::after,
+#rightBiased .achievementImage::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#leftBiased .achievementImage::after{background:linear-gradient(to left, rgba(85, 46, 132, 1), transparent 40%);}
+#rightBiased .achievementImage::after{background:linear-gradient(to right, rgba(85, 46, 132, 1), transparent 40%);}
+
+
+#achievements .achievement{
+  flex: 0 0 100%;
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  box-sizing: border-box;
+
+  scroll-snap-align: start;
+}
+
+#achievements #supportText{
+  flex: 0 0 50%;
+  width: 50%;
+  height: 100%;
+  box-sizing: border-box;
+}
+#supportText{
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  padding: 40px;
+  gap: 10px;
+}
+#supportText h2{
+  font-size: 32px;
+  font-family: 'Times New Roman', Times, serif;
+}
+#supportText p{
+  font-size: 14px;
+  font-family: monospace;
 }
