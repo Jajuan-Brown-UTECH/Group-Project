@@ -189,7 +189,6 @@ button:hover {
   color: white;
   background-color: var(--header-color);
   flex-shrink: 0;
-  box-sizing: border-box;
 }
 
 .footer h3 {
