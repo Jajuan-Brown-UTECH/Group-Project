@@ -41,10 +41,10 @@ function saveStudent(event) {
   const status = document.getElementById("status").value;
 
   //Validation Sequences
-  if (name === "" || email === "") {
-    alert("All required fields must be completed");
-    return;
-  }
+  if (name === "" || dob === "" || email === "" || phone === "" || form === "" || status === "") {
+  alert("All required fields must be completed.");
+  return;
+}
 
   const existing = students.find(student =>
     student.name.toLowerCase() === name.toLowerCase() &&
