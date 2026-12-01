@@ -26,30 +26,37 @@ Zaid Burrell (2505162) -->
 </head>
 
 <body onload="startTeacher()">
-  <header id="header">
-    <div id="page-name">
-      <div id="page-name-left">
-        <div id="img-container">
+  <header class="header">
+    <section id="sec1">
+      <div id="logo">
+        <div class="logoImg">
           <a href="../index.html"> <img src="../ASSETS/icons/DC_Logo.jpg" alt="school-logo" id="logo"></a>
           <div class="tooltip">Home</div>
         </div>
-        <div id="page-headers">
-          <h1>DeCarteret College</h1>
-          <h2>Mandeville, Manchester, Jamaica</h2>
+        
+        <div id="label">
+          <h1>deCarteret College</h1>
+          <h2>Aedificamus, We Are Building</h2>
         </div>
       </div>
 
-      <h1 id="title-h1">Teacher Portal</h1>
+      <div id="pageName">
+        <h1 id="title">ABOUT US</h1>
+      </div>
+      <nav id="navButtons">
+        <a href="../HTML/about.html">About Us</a>
+        <a href="../HTML/contact.html">Contact Us</a>
+        <a href="../HTML/login.html">Login</a>
+      </nav>
+    </section>
 
-      <div id="motto">Community Community our Motto</div>
-    </div>
-    <div id="navigation">
-      <nav>
+    <section id="sec2">
+      <nav id="pageNav">
         <a href="#grade-entry">Grade Entry</a>
         <a href="#report-cards">Report Cards</a>
         <a href="login.html" onclick="logout()">Logout</a>
       </nav>
-    </div>
+    </section>
   </header>
 
   <main>
