@@ -63,15 +63,18 @@
     width: 50%;
     padding: 10px;
     border-radius: 10px;
+    border: 1px solid #552e84;
     text-decoration: none;
-    color: #ffffff;
-    background-color: #552e84;
+    color: #552e84;
+    background-color: #ffffff;
     font-size: 16px;
     font-weight: bold;
     font-family: "Inconsolata", monospace;
 }
 #submitButton:hover{
-    background-color: hsl(0, 0%, 100%);
+    border: 0px;
+    color: #ffffff;
+    background-color: #552e84;
 }
 #submitButton:focus{
     color: hsl(7, 71%, 60%);

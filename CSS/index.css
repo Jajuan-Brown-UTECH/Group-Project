@@ -9,19 +9,19 @@ Zaid Burrell (2505162)
 */
 
 /*Sections*/
-.headerImg {
+.mainImg {
     position: relative;
     width: 100%;
     line-height: 0;
 }
 
-.headerImg #frontImg {
+.mainImg #frontImg {
     display: block;
     width: 100%;
     height: auto;
 }
 
-.headerImg::after {
+.mainImg::after {
     content: "";
     position: absolute;
     top: 0;
@@ -37,7 +37,7 @@ Zaid Burrell (2505162)
     pointer-events: none;
 }
 
-.headerImg #text {
+.mainImg #text {
     position: absolute;
     top: 25%;
     left: 50%;
