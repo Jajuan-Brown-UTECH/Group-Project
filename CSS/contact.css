@@ -1,4 +1,18 @@
 /*Main section*/
+.mainSection{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    height: 75vh;
+}
+
+.mainSection p{
+    font-size: 16px;
+    font-family: monospace;
+    color: #552e84;
+}
+
 .mainSection h1,
 .mainSection h2,
 .mainSection h3{
@@ -13,18 +27,6 @@
 }
 .mainSection h3{
     font-size: 18px;
-}
-.mainSection p{
-    font-size: 16px;
-    font-family: monospace;
-    color: #552e84;
-}
-
-.mainSection{
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
 }
 
 /*Division 1*/

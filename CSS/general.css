@@ -59,11 +59,19 @@ button:hover {
 .header #sec1{
   display: flex;
   width: 100%;
-  padding: 10px 30px;
+  padding: 5px 25px;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.header #sec1 #logo,
+.header #sec1 #pageName,
+.header #sec1 #navButtons {
+  min-width: 0;
 }
 
 .header #sec1 #logo{
@@ -131,6 +139,7 @@ button:hover {
   font-size: 16px;
   text-align: center;
   color: #552e84;
+  box-sizing: border-box;
 }
 
 
