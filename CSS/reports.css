@@ -30,15 +30,6 @@ main {
   z-index: 100;
 }
 
-
-section {
-  background-color: rgb(229, 222, 234);
-  padding: 15px;
-  margin-bottom: 20px;
-  border: 1px solid #ccc;
-}
-
-
 section div {
   display: inline-block;
   margin-right: 15px;
@@ -157,6 +148,7 @@ caption {
     box-shadow: none;
     border-bottom: 2px solid black;
     margin-bottom: 20px;
+    padding: 0px;
   }
 
 
