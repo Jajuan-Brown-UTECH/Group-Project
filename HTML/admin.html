@@ -37,7 +37,7 @@ Zaid Burrell (2505162) -->
           <h2>Mandeville, Manchester, Jamaica</h2>
         </div>
       </div>
-      
+
       <h1 id="title-h1">Admin Dashboard</h1>
 
       <div id="motto">Aedificamus, We Are Building</div>
@@ -168,10 +168,8 @@ Zaid Burrell (2505162) -->
           <tbody id="studentTableBody">
           </tbody>
 
+        </table>
       </div>
-
-      </table>
-
     </section>
 
     <!--Enrollment Section-->
@@ -181,11 +179,32 @@ Zaid Burrell (2505162) -->
       <div class="admin-align">
         <select id="enrollmentStudent"></select>
 
-        <input type="text" id="className" placeholder="Class">
+        <select id="class" required>
+          <option value="" disabled selected hidden>Select Form</option>
+          <option value="first">1</option>
+          <option value="second">2</option>
+          <option value="third">3</option>
+          <option value="fourth">4</option>
+          <option value="fifth">5</option>
+          <option value="sixth-one">6a</option>
+          <option value="sixth-two">6b</option>
+        </select>
 
-        <input type="text" id="cohort" placeholder="Cohort">
+        <select id="cohort" required>
+          <option value="" disabled selected hidden>Cohort</option>
+          <option value="Eng">English</option>
+          <option value="Esp">Spanish</option>
+          <option value="Math">Math</option>
+          <option value="IT">Information Technology</option>
+          <option value="SS">Social Studies</option>
+        </select>
 
-        <input type="text" id="semester" placeholder="Semester">
+        <select id="semester" required>
+          <option value="" disabled selected hidden>Semester</option>
+          <option value="sem1">1</option>
+          <option value="sem2">2</option>
+          <option value="sem3">3</option>
+        </select>
 
         <button id="enrol-button">Assign</button>
       </div>
@@ -193,7 +212,8 @@ Zaid Burrell (2505162) -->
     </section>
 
     <!--Academic Section-->
-    <section id="academic" class="admin-section">
+    <!--
+        <section id="academic" class="admin-section">
       <h1>Grade Management</h1>
       <div class="admin-align">
         <select id="gradeStudent"></select>
@@ -205,11 +225,12 @@ Zaid Burrell (2505162) -->
         <button id="grade-button">Save Grade</button>
       </div>
     </section>
+    -->
 
 
   </main>
 
- <footer class="footer">
+  <footer class="footer">
     <h3>Aedificaums, We Are Building</h3>
     <p>© decarteret College, 2026. All Rights Reserved</p>
   </footer>
