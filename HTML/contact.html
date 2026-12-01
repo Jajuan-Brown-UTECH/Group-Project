@@ -73,18 +73,18 @@ Zaid Burrell (2505162) -->
       </div>
       
       <div>
-        <form action="/submit-form" method="POST">
+        <form autocomplete="on">
           <label for="name">Your name:</label><br>
-          <input type="text" id="name" name="name"><br>
+          <input type="text" id="name" name="name" minlength="2" maxlength="50" pattern="[A-Za-z ]+" placeholder="John Doe" required><br>
 
           <label for="email">Your email:</label><br>
-          <input type="email" id="email" name="email"> <br>
+          <input type="email" id="email" name="email" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" placeholder="johndoe@example.com" required> <br>
 
           <label for="subject">Subject:</label><br>
-          <input type="text" id="subject" name="subject"> <br>
+          <input type="text" id="subject" name="subject" required> <br>
 
           <label for="message">Your Message:</label><br>
-          <textarea id="message" name="message" rows="5"></textarea><br>
+          <textarea id="message" name="message" rows="5" required></textarea><br>
 
           <input type="submit" value="Submit" id="submitButton">
         </form>
@@ -94,7 +94,7 @@ Zaid Burrell (2505162) -->
 
     <footer class="footer">
       <h3>Aedificaums, We Are Building</h3>
-      <p>© decarteret College, 2026. All Rights Reserved</p>
+      <p>&copy; decarteret College, 2026. All Rights Reserved</p>
     </footer>
 
     <script src="JS/initial.js"></script>

@@ -1,4 +1,32 @@
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
 /*Main section*/
+.mainSection{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    flex: 1;
+    height: auto;
+    padding: 35px, 20px;
+    box-sizing: border-box;
+}
+
+.mainSection p{
+    font-size: 16px;
+    font-family: monospace;
+    color: #552e84;
+}
+
 .mainSection h1,
 .mainSection h2,
 .mainSection h3{
@@ -6,25 +34,13 @@
     color: #552e84;
 }
 .mainSection h1{
-    font-size: 48;
+    font-size: 48px;
 }
 .mainSection h2{
     font-size: 32px;
 }
 .mainSection h3{
     font-size: 18px;
-}
-.mainSection p{
-    font-size: 16px;
-    font-family: monospace;
-    color: #552e84;
-}
-
-.mainSection{
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
 }
 
 /*Division 1*/
@@ -35,6 +51,7 @@
     gap: 20px;
     justify-content: left;
     padding-left: 50px;
+    box-sizing: border-box;
 }
 .sec1 #heading{
     width: 350px;
@@ -46,6 +63,8 @@
     flex: 1 1 calc(50% - 10px);
     flex-direction: column;
     gap: 20px;
+    box-sizing: border-box;
+    padding-left: 50px;
 }
 
 .sec2 form{
@@ -77,7 +96,7 @@
     background-color: #552e84;
 }
 #submitButton:focus{
-    color: hsl(7, 71%, 60%);
+    color: rgb(255, 255, 255);
 }
 
 @media (max-width: 768px) {
