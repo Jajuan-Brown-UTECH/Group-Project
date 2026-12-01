@@ -13,6 +13,7 @@ Load after calculations.js.
 */
 
 //Reads a saved list from localStorage (empty list if nothing is saved)
+
 function loadData(key) {
   var text = localStorage.getItem(key);
 
@@ -24,6 +25,7 @@ function loadData(key) {
 }
 
 //Same "students" and "grades" lists used by admin.js
+
 var students = loadData("students");
 var grades = loadData("grades");
 

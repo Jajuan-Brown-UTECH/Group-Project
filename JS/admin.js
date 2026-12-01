@@ -251,15 +251,6 @@ function populateStudentDropdowns() {
                 ${student.name}
             </option>
         `;
-
-    /*
-    gradeDropdown.innerHTML += `
-        <option value="${student.studentId}">
-            ${student.name}
-        </option>
-    `;
-    */
-
   });
 }
 
