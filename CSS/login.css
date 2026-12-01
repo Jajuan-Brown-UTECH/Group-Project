@@ -8,12 +8,25 @@ Shanoy Smellie (2504660)
 Zaid Burrell (2505162)
 */
 
+html, body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 /*Centering login container*/
 .login-container {
   display: flex;
   justify-content: center; /*Centers horizontally*/
   align-items: center; /*Centers vertically*/
-  min-height: 75dvh; /*Gives vertical space between header and footer*/
+  flex: 1;
+
+  padding: 35px 20px;
 }
 
 .login-card {
@@ -51,7 +64,8 @@ select {
 .form-group {
   display: flex;
   flex-direction: column;
-  margin-bottom: 1.5dvh;
+  gap: 5px;
+  margin-bottom: 15px;
 }
 
 #login-btn {
@@ -65,9 +79,10 @@ select {
   border-radius: 5px;
   text-transform: uppercase;
   transition: 0.5s ease;
+  align-self: center;
 }
 
 #login-btn:hover{
-background-color:  #7031b0;
-cursor: pointer;
+  background-color:  #7031b0;
+  cursor: pointer;
 }
