@@ -347,3 +347,4 @@ function updateCount() {
 }
 loadStudents();
 populateStudentDropdowns();
+updateCount();
