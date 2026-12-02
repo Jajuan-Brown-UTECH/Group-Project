@@ -246,7 +246,7 @@ function checkUserRole() {
 // LOGOUT
 // =========================================
 
-function handleLogout() {
+function handleLogout(event) {
 
     if (event) event.preventDefault();
 
@@ -255,7 +255,7 @@ function handleLogout() {
         sessionStorage.removeItem("currentUserRole");
         sessionStorage.removeItem("currentUser");
 
-        window.location.href = "../login.html";
+        window.location.href = "login.html";
     }
 }
 
