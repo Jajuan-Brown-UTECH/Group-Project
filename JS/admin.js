@@ -20,6 +20,8 @@ document.getElementById("studentForm").addEventListener("submit", saveStudent);
 
 document.getElementById("enrol-button").addEventListener("click", assignEnrollment);
 
+document.getElementById("grade-button").addEventListener("click", saveGrade);
+
 //Save Student
 function saveStudent(event) {
   event.preventDefault();
@@ -79,6 +81,21 @@ function saveStudent(event) {
   document.getElementById("studentForm").reset();
 }
 
+//Finds the highest STU number used so far and adds 1
+function getNextStudentId() {
+  let highest = 0;
+
+  students.forEach(student => {
+    const number = Number(student.studentId.replace("STU", ""));
+
+    if (number > highest) {
+      highest = number;
+    }
+  });
+
+  return `STU${highest + 1}`;
+}
+
 //Creating Student
 function createStudent(
   name,
@@ -90,8 +107,9 @@ function createStudent(
 ) {
   //Student Object
   const student = {
-    //Creating custom student ID
-    studentId: `STU${students.length + 1}`,
+    //Creating custom student ID (one higher than the highest ID used,
+    //so deleting a student never makes two students share an ID)
+    studentId: getNextStudentId(),
     name: name,
     dob: dob,
     email: email,
@@ -234,23 +252,18 @@ function deleteStudent(id) {
 //For the ID dropdowns
 function populateStudentDropdowns() {
   const enrollmentDropdown = document.getElementById("enrollmentStudent");
-
-  enrollmentDropdown.innerHTML =
-    '<option value="">Select Student</option>';
-
-  /*Commenting out all grade stuff on this page till further notice
   const gradeDropdown = document.getElementById("gradeStudent");
-  gradeDropdown.innerHTML =
-  '<option value="">Select Student</option>';
-  */
+
+  enrollmentDropdown.innerHTML = '<option value="">Select Student</option>';
+  gradeDropdown.innerHTML = '<option value="">Select Student</option>';
 
   students.forEach(student => {
+    enrollmentDropdown.innerHTML += `<option value="${student.studentId}">${student.name}</option>`;
 
-    enrollmentDropdown.innerHTML += `
-            <option value="${student.studentId}">
-                ${student.name}
-            </option>
-        `;
+    //Only active students receive grades
+    if (student.status === "Active") {
+      gradeDropdown.innerHTML += `<option value="${student.studentId}">${student.name}</option>`;
+    }
   });
 }
 
@@ -260,7 +273,7 @@ function assignEnrollment() {
 
   const form = document.getElementById("class").value;
 
-  const subject = document.getElementById("cohort").value;
+  const cohort = document.getElementById("cohort").value;
 
   const semester = document.getElementById("semester").value;
 
@@ -269,7 +282,7 @@ function assignEnrollment() {
   );
 
   // Validation
-  if (!student || !form || !subject || !semester) {
+  if (!student || !form || !cohort || !semester) {
     alert("Please complete all enrollment fields.");
     return;
   }
@@ -282,19 +295,19 @@ function assignEnrollment() {
   // Check for duplicate enrollment
   const alreadyEnrolled = student.enrollments.some(enrollment =>
     enrollment.form === form &&
-    enrollment.subject === subject &&
+    enrollment.cohort === cohort &&
     enrollment.semester === semester
   );
 
   if (alreadyEnrolled) {
-    alert("This student is already enrolled in this subject, form, and semester.");
+    alert("This student is already enrolled in this form, cohort and semester.");
     return;
   }
 
   // Add enrollment
   student.enrollments.push({
     form: form,
-    subject: subject,
+    cohort: cohort,
     semester: semester
   });
 
@@ -304,29 +317,49 @@ function assignEnrollment() {
 }
 
 
-//Saving Grades
-/*
+//Saving Grades (updates the score if this grade already exists)
 function saveGrade() {
   const studentId = document.getElementById("gradeStudent").value;
-
   const module = document.getElementById("module").value;
+  const assessment = document.getElementById("assessment").value;
+  const scoreText = document.getElementById("grade").value;
+  const score = Number(scoreText);
 
-  const score = Number(document.getElementById("grade").value);
+  //Validation
+  if (studentId === "" || module === "" || assessment === "" || scoreText === "") {
+    alert("Please choose a student, subject and assessment, and enter a score.");
+    return;
+  }
 
-  const gradeRecord =
-  {
-    studentId: studentId,
-    module: module,
-    score: score
-  };
+  if (score < 0 || score > 100) {
+    alert("Score must be between 0 and 100.");
+    return;
+  }
 
-  grades.push(gradeRecord);
+  const existing = grades.find(grade =>
+    grade.studentId === studentId &&
+    grade.module === module &&
+    grade.assessment === assessment
+  );
+
+  if (existing) {
+    existing.score = score;
+  }
+  else {
+    grades.push({
+      gradeId: Date.now(),
+      studentId: studentId,
+      module: module,
+      assessment: assessment,
+      score: score
+    });
+  }
 
   localStorage.setItem("grades", JSON.stringify(grades));
 
+  document.getElementById("grade").value = "";
   alert("Grade saved.");
 }
-*/
 
 
 //Saving All Data

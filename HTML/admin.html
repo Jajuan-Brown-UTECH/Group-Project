@@ -50,6 +50,7 @@ Zaid Burrell (2505162) -->
         <a href="#student-reg">Registration</a>
         <a href="#students">Students</a>
         <a href="#enrollment">Enrollment</a>
+        <a href="#academic">Grades</a>
         <a href="finance.html">Finance</a>
         <a href="login.html" onclick="logout()">Logout</a>
       </nav>
@@ -190,13 +191,13 @@ Zaid Burrell (2505162) -->
           <option value="sixth-two">6b</option>
         </select>
 
-        <select id="form" required>
-          <option value="" disabled selected hidden>Form Class</option>
-          <option value="first">1</option>
-          <option value="second">2</option>
-          <option value="third">3</option>
-          <option value="fourth">4</option>
-          <option value="fifth">5</option>
+        <select id="cohort" required>
+          <option value="" disabled selected hidden>Cohort</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
         </select>
 
         <select id="semester" required>
@@ -212,26 +213,38 @@ Zaid Burrell (2505162) -->
     </section>
 
     <!--Academic Section-->
-    <!--
-        <section id="academic" class="admin-section">
+    <section id="academic" class="admin-section">
       <h1>Grade Management</h1>
       <div class="admin-align">
         <select id="gradeStudent"></select>
 
-        <input type="text" id="module" placeholder="Module">
+        <select id="module">
+          <option value="">Select Subject</option>
+          <option value="Math">Math</option>
+          <option value="English">English</option>
+          <option value="Social Studies">Social Studies</option>
+          <option value="Information Technology">Information Technology</option>
+          <option value="Spanish">Spanish</option>
+        </select>
 
-        <input type="number" id="grade" placeholder="Grade">
+        <select id="assessment">
+          <option value="">Select Assessment</option>
+          <option value="Test 1">Test 1</option>
+          <option value="Test 2">Test 2</option>
+          <option value="Exam">Exam</option>
+        </select>
+
+        <input type="number" id="grade" placeholder="Score" min="0" max="100">
 
         <button id="grade-button">Save Grade</button>
       </div>
     </section>
-    -->
 
 
   </main>
 
   <footer class="footer">
-    <h3>Aedificaums, We Are Building</h3>
+    <h3>Aedificamus, We Are Building</h3>
     <p>&copy; decarteret College, 2026. All Rights Reserved</p>
   </footer>
 
